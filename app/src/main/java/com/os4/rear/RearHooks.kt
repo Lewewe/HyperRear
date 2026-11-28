@@ -40,6 +40,41 @@ class RearHooks : XposedModule() {
         runCatching { hookCard(cl) }.onFailure { log(Log.ERROR, TAG, "card hook failed", it) }
         runCatching { hookWhitelist(cl) }.onFailure { log(Log.ERROR, TAG, "whitelist hook failed", it) }
         runCatching { answerPing() }.onFailure { log(Log.ERROR, TAG, "ping receiver failed", it) }
+        runCatching { hookNotification(cl) }.onFailure { log(Log.ERROR, TAG, "notification hook failed", it) }
+    }
+
+    /**
+     * A new notification opens NotificationPanel full screen from `U1.h1.run()` (case 2), on the
+     * main thread, with the entry in `m1.h` (g2.b: b icon, c title, d large icon, e content) and the
+     * panel in `m1.i`. While our card is on screen it becomes the card's pill instead.
+     */
+    private fun hookNotification(cl: ClassLoader) {
+        val runnable = cl.loadClass("U1.h1")
+        val case = runnable.getDeclaredField("a").apply { isAccessible = true }
+        val owner = runnable.getDeclaredField("b").apply { isAccessible = true }
+        val manager = cl.loadClass("U1.m1")
+        val entryField = manager.getDeclaredField("h").apply { isAccessible = true }
+        val panelField = manager.getDeclaredField("i").apply { isAccessible = true }
+        val enabled = cl.loadClass("com.xiaomi.subscreencenter.NotificationPanel").getDeclaredField("r")
+            .apply { isAccessible = true }
+        val entry = cl.loadClass("g2.b")
+        fun field(n: String) = entry.getDeclaredField(n).apply { isAccessible = true }
+        val icon = field("b"); val title = field("c"); val large = field("d"); val content = field("e")
+        hook(runnable.getDeclaredMethod("run")).intercept { chain ->
+            val handled = runCatching {
+                if (case.getInt(chain.thisObject) != 2) return@runCatching false
+                val m = owner.get(chain.thisObject)
+                val panel = panelField.get(m) ?: return@runCatching false
+                // The panel is off while another service card holds the screen: nothing would show.
+                if (!enabled.getBoolean(panel)) return@runCatching false
+                val e = entryField.get(m) ?: return@runCatching false
+                val card = RearCardView.shownCard.get() ?: return@runCatching false
+                card.showNotification(title.get(e) as String? ?: "", content.get(e) as String? ?: "",
+                    (large.get(e) ?: icon.get(e)) as android.graphics.Bitmap?)
+                    .also { log(Log.INFO, TAG, "notification ${if (it) "shown as the pill" else "left to the panel"}") }
+            }.onFailure { log(Log.WARN, TAG, "notification not taken", it) }.getOrDefault(false)
+            if (handled) null else chain.proceed()
+        }
     }
 
     /** Tells HyperRear's bridge (HMC-E's setup) that this build of the hook is loaded here. */

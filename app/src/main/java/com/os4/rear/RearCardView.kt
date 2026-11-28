@@ -34,10 +34,19 @@ class RearCardView(
     private val onMedia: () -> Unit = { player.sync(); backdrop(); invalidate() }
     private val volume = VolumeRing(this)
     private val progress = LensRing(dens)
+    private val notification = NotificationPill(this)
+
+    /** A new notification as a pill on this card; false when the card is not on screen to show it. */
+    fun showNotification(title: String, text: String, icon: android.graphics.Bitmap?): Boolean {
+        if (!isAttachedToWindow || !isShown) return false
+        notification.show(title, text, icon)
+        return true
+    }
     private val onHmc: () -> Unit = { backdrop(); invalidate() }
 
     override fun onAttachedToWindow() {
         super.onAttachedToWindow()
+        shownCard = java.lang.ref.WeakReference(this)
         RearMedia.addListener(onMedia)
         if (volumeRing()) volume.attach()
         player.progressRing = progressRing()
@@ -49,6 +58,8 @@ class RearCardView(
     }
 
     override fun onDetachedFromWindow() {
+        notification.detach()
+        if (shownCard.get() === this) shownCard.clear()
         RearMedia.removeListener(onMedia)
         volume.detach()
         HmcBackdrop.removeListener(onHmc)
@@ -196,6 +207,7 @@ class RearCardView(
         c.restore()
         volume.draw(c, w, h)
         progress.draw(c, w, h, LensRing.BOTTOM_Y, player.ringShown, player.progressNow())
+        notification.draw(c, w, h, left + h * RearPlayer.MARGIN, w - h * RearPlayer.MARGIN)
         // The bar and its times move on their own while playing.
         removeCallbacks(tick)
         if (RearMedia.running) postDelayed(tick, TICK_MS)
@@ -211,6 +223,9 @@ class RearCardView(
         val x = e.x - cameraLeft()
         when (e.actionMasked) {
             MotionEvent.ACTION_DOWN -> {
+                if (notification.bounds.contains(e.x, e.y)) {
+                    notification.dismiss(); interceptDoubleClick(); down = -1; scrubbing = false; return true
+                }
                 down = player.buttonAt(x, e.y)
                 if (down >= 0) { player.press(down); interceptDoubleClick(); parent?.requestDisallowInterceptTouchEvent(true); return true }
                 scrubbing = player.scrubStart(x, e.y)
@@ -232,6 +247,8 @@ class RearCardView(
     }
 
     companion object {
+        /** The card on the rear screen now, for the notification hook. */
+        @Volatile var shownCard = java.lang.ref.WeakReference<RearCardView>(null)
         private const val BLUR_DP = 60f
         private const val DIM_ALPHA = 90
         private const val TICK_MS = 250L
