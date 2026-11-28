@@ -17,7 +17,7 @@ import java.util.concurrent.TimeUnit
  * HyperRear has no screen of its own: HyperMusicCover-Enhanced's Extensions page reads and sets it
  * through [call], as it does its other extensions. Only HMC-E, signed like this app, is answered.
  * - `query`: its state, see [state].
- * - `configure`: any of [RearSettings.ENABLED], [RearSettings.VOLUME_RING], [RearSettings.PROGRESS_RING]; returns the state.
+ * - `configure`: any of [RearSettings.ENABLED], [RearSettings.VOLUME_RING], [RearSettings.PROGRESS_RING], [RearSettings.REST_SECONDS] (an int); returns the state.
  * - `requestScopes`: asks LSPosed for the rear launcher.
  */
 class Bridge : ContentProvider() {
@@ -39,6 +39,9 @@ class Bridge : ContentProvider() {
                 ScopeRequester.settings()?.edit()?.apply {
                     for (key in listOf(RearSettings.ENABLED, RearSettings.VOLUME_RING, RearSettings.PROGRESS_RING)) {
                         if (e.containsKey(key)) putBoolean(key, e.getBoolean(key))
+                    }
+                    if (e.containsKey(RearSettings.REST_SECONDS)) {
+                        putInt(RearSettings.REST_SECONDS, e.getInt(RearSettings.REST_SECONDS).coerceIn(0, 86_400))
                     }
                 }?.commit()
             }
@@ -78,6 +81,7 @@ class Bridge : ContentProvider() {
         putBoolean(RearSettings.ENABLED, RearSettings.enabled(settings))
         putBoolean(RearSettings.VOLUME_RING, RearSettings.volumeRing(settings))
         putBoolean(RearSettings.PROGRESS_RING, RearSettings.progressRing(settings))
+        putInt(RearSettings.REST_SECONDS, RearSettings.restSeconds(settings))
     }
 
     override fun query(u: Uri, p: Array<String>?, s: String?, a: Array<String>?, o: String?) = null

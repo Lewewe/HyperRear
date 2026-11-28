@@ -28,6 +28,8 @@ class RearCardView(
     private val volumeRing: () -> Boolean = { true },
     /** Read each time the card is shown: HyperRear's progress ring setting. */
     private val progressRing: () -> Boolean = { true },
+    /** Read each time the card is shown: HyperRear's rest delay in seconds, 0 for never. */
+    private val restSeconds: () -> Int = { RearSettings.REST_DEFAULT },
 ) : android.widget.FrameLayout(context) {
     private val dens = resources.displayMetrics.density
     private val player = RearPlayer(context, dens) { invalidate() }
@@ -56,6 +58,7 @@ class RearCardView(
     /** A new notification as a pill on this card; false when the card is not on screen to show it. */
     fun showNotification(title: String, text: String, icon: android.graphics.Bitmap?): Boolean {
         if (!isAttachedToWindow || !isShown) return false
+        wake()
         notification.show(title, text, icon)
         return true
     }
@@ -67,6 +70,8 @@ class RearCardView(
         RearMedia.addListener(onMedia)
         if (volumeRing()) volume.attach()
         player.progressRing = progressRing()
+        restAfterMs = restSeconds().let { if (it <= 0) Long.MAX_VALUE else it * 1000L }
+        wake()
         HmcBackdrop.addListener(onHmc)
         Spectrum.start(context)
         post { takeClock() }
@@ -83,7 +88,68 @@ class RearCardView(
         Spectrum.stop()
         giveClockBack()
         removeCallbacks(tick)
+        removeCallbacks(beat)
+        beatPending = false
+        if (resting) rest(false)
         super.onDetachedFromWindow()
+    }
+
+    // ------------------------------------------------------------------ rest
+
+    /**
+     * This long without a touch, the card asks for the rear panel's slowest refresh and redraws
+     * only on that beat, as HyperImmersive's StandBy does; a touch or a notification brings the
+     * full rate back. The rear launcher turns the screen off by itself, so there is no dimming.
+     */
+    private var restAfterMs = Long.MAX_VALUE
+    private var awakeUntil = 0L
+    private var resting = false
+    private var beatPending = false
+    private val beat = Runnable { beatPending = false; super@RearCardView.invalidate() }
+
+    /** The slowest of the panel's rates (24 Hz on the 17 Pro's rear screen; its one mode is 120). */
+    private val restRate: Float by lazy {
+        runCatching {
+            val mode = display!!.mode
+            (mode.alternativeRefreshRates.toList() + mode.refreshRate).filter { it >= 1f }.min()
+        }.getOrDefault(30f)
+    }
+    private val restFrameMs get() = (1000f / restRate).toLong()
+
+    private fun wake() {
+        awakeUntil = android.os.SystemClock.uptimeMillis().let { if (restAfterMs == Long.MAX_VALUE) Long.MAX_VALUE else it + restAfterMs }
+        if (resting) rest(false)
+        invalidate()
+    }
+
+    private fun rest(on: Boolean) {
+        resting = on
+        val rate = if (on) restRate else View.REQUESTED_FRAME_RATE_CATEGORY_DEFAULT
+        requestedFrameRate = rate
+        notification.back.requestedFrameRate = rate
+        // The view's vote alone did not reach SurfaceFlinger on the rear screen: the window asks too.
+        activityWindow()?.let { win ->
+            win.attributes = win.attributes.apply { preferredRefreshRate = if (on) restRate else 0f }
+        }
+    }
+
+    private fun activityWindow(): android.view.Window? {
+        var c: Context? = context
+        while (c != null && c !is android.app.Activity) c = (c as? android.content.ContextWrapper)?.baseContext
+        return (c as? android.app.Activity)?.window
+    }
+
+    /** While resting, every redraw asked for waits for the next beat, so nothing draws between. */
+    override fun invalidate() {
+        if (!resting) return super.invalidate()
+        if (beatPending) return
+        beatPending = true
+        postDelayed(beat, restFrameMs)
+    }
+
+    override fun dispatchTouchEvent(e: MotionEvent): Boolean {
+        if (e.actionMasked == MotionEvent.ACTION_DOWN) wake()
+        return super.dispatchTouchEvent(e)
     }
 
     // ------------------------------------------------------------------ backdrop
@@ -202,6 +268,7 @@ class RearCardView(
     private val tick = Runnable { invalidate() }
 
     override fun onDraw(c: Canvas) {
+        if (!resting && android.os.SystemClock.uptimeMillis() >= awakeUntil) rest(true)
         val w = width.toFloat()
         val h = height.toFloat()
         c.drawColor(Color.BLACK)

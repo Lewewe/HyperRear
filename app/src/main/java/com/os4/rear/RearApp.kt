@@ -14,6 +14,9 @@ object RearSettings {
     const val VOLUME_RING = "volumeRing"
     /** With the lyric open, the progress bar moves to a ring round the lower camera. */
     const val PROGRESS_RING = "progressRing"
+    /** Seconds without a touch before the card drops to the panel's slowest refresh; 0 is never. */
+    const val REST_SECONDS = "restSeconds"
+    const val REST_DEFAULT = 60
 
     /** The rear launcher answers this ordered broadcast while [RearHooks] is loaded there. */
     const val PING = "com.os4.rear.PING"
@@ -24,6 +27,7 @@ object RearSettings {
     fun enabled(p: SharedPreferences?) = p?.getBoolean(ENABLED, true) ?: true
     fun volumeRing(p: SharedPreferences?) = p?.getBoolean(VOLUME_RING, true) ?: true
     fun progressRing(p: SharedPreferences?) = p?.getBoolean(PROGRESS_RING, true) ?: true
+    fun restSeconds(p: SharedPreferences?) = p?.getInt(REST_SECONDS, REST_DEFAULT) ?: REST_DEFAULT
 }
 
 class RearApp : Application() {
