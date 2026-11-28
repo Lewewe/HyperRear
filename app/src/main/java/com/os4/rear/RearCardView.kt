@@ -28,13 +28,30 @@ class RearCardView(
     private val volumeRing: () -> Boolean = { true },
     /** Read each time the card is shown: HyperRear's progress ring setting. */
     private val progressRing: () -> Boolean = { true },
-) : View(context) {
+) : android.widget.FrameLayout(context) {
     private val dens = resources.displayMetrics.density
     private val player = RearPlayer(context, dens) { invalidate() }
     private val onMedia: () -> Unit = { player.sync(); backdrop(); invalidate() }
     private val volume = VolumeRing(this)
     private val progress = LensRing(dens)
     private val notification = NotificationPill(this)
+
+    init {
+        setWillNotDraw(false)
+        addView(notification.back, LayoutParams(0, 0))
+    }
+
+    override fun onLayout(changed: Boolean, l: Int, t: Int, r: Int, b: Int) {
+        super.onLayout(changed, l, t, r, b)
+        val h = height.toFloat()
+        notification.setFrame(width.toFloat(), h, cameraLeft() + h * RearPlayer.MARGIN, width - h * RearPlayer.MARGIN)
+    }
+
+    /** The pill's icon and text go over its backdrop, the one child view. */
+    override fun dispatchDraw(c: Canvas) {
+        super.dispatchDraw(c)
+        notification.drawContent(c)
+    }
 
     /** A new notification as a pill on this card; false when the card is not on screen to show it. */
     fun showNotification(title: String, text: String, icon: android.graphics.Bitmap?): Boolean {
@@ -207,7 +224,6 @@ class RearCardView(
         c.restore()
         volume.draw(c, w, h)
         progress.draw(c, w, h, LensRing.BOTTOM_Y, player.ringShown, player.progressNow())
-        notification.draw(c, w, h, left + h * RearPlayer.MARGIN, w - h * RearPlayer.MARGIN)
         // The bar and its times move on their own while playing.
         removeCallbacks(tick)
         if (RearMedia.running) postDelayed(tick, TICK_MS)
