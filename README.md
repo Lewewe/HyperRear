@@ -12,7 +12,7 @@
 </div>
 
 > [!IMPORTANT]
-> HyperRear is an extension of **[HyperMusicCover-Enhanced](https://github.com/Lewewe/HyperMusicCover-Enhanced)**. It's still in early development and hasn't had a release yet.
+> HyperRear is an extension of **[HyperMusicCover-Enhanced](https://github.com/Lewewe/HyperMusicCover-Enhanced)**. It's an early alpha. The first build, [0.1.0-alpha](https://github.com/Lewewe/HyperRear/releases/tag/v0.1.0-alpha), is on the Releases page.
 
 Swipe down on the rear screen while music plays and you normally get Xiaomi's music card, which only shows up for apps on the system's list. HyperRear puts its own player there instead, for any app that plays music, and the cover moves the way it does in HyperMusicCover-Enhanced.
 
@@ -25,6 +25,8 @@ Swipe down on the rear screen while music plays and you normally get Xiaomi's mu
 | 🎚️ **HyperOS controls** | The system's own animated buttons and glowing seek bar. Drag the bar to seek |
 | 🎤 **Lyrics and visualizer** | Both come from HyperMusicCover-Enhanced. Tap the lyrics button to swap the cover for the lyrics |
 | ⭕ **Camera rings** | A ring round the top camera shows the volume when you change it. With the lyrics open, the seek bar moves to a ring round the lower camera |
+| 🔔 **Notification pill** | A new notification grows out of the card's top right corner instead of covering the whole rear screen |
+| 🔋 **Rest** | After a minute without a touch the rear screen drops to a lower refresh rate. The delay is yours to change |
 | 🌫️ **Artwork backdrop** | The current cover, blurred behind the card |
 
 Still to come: a look for the rear always-on display.
@@ -35,17 +37,19 @@ Still to come: a look for the rear always-on display.
 - An unlocked bootloader, root and LSPosed
 - HyperMusicCover-Enhanced, signed with the same key
 
-## Build and install
+## Install
+
+1. Get the APK from HyperRear's card in HyperMusicCover-Enhanced's **Extensions** page, or from [Releases](https://github.com/Lewewe/HyperRear/releases). Then open **Extensions**.
+2. Follow the HyperRear card: enable it in LSPosed, approve the **com.xiaomi.subscreencenter** scope, then let it restart the rear screen.
+3. Play some music and swipe down on the rear screen.
+
+HyperRear's page in **Extensions** turns the player, the volume ring and the progress ring on or off, and sets how long the rear screen waits before it rests.
+
+To build it yourself instead:
 
 ```sh
 ./gradlew assembleRelease
 ```
-
-1. Install the APK, then open HyperMusicCover-Enhanced and go to **Extensions**.
-2. Follow the HyperRear card: enable it in LSPosed, approve the **com.xiaomi.subscreencenter** scope, then let it restart the rear screen.
-3. Play some music and swipe down on the rear screen.
-
-The switches on HyperRear's page in **Extensions** turn the player, the volume ring and the progress ring on or off.
 
 ## Status
 

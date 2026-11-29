@@ -12,7 +12,7 @@
 </div>
 
 > [!IMPORTANT]
-> HyperRear 是 **[HyperMusicCover-Enhanced](https://github.com/Lewewe/HyperMusicCover-Enhanced)** 的扩展，还在早期开发中，暂时没有发布版本。
+> HyperRear 是 **[HyperMusicCover-Enhanced](https://github.com/Lewewe/HyperMusicCover-Enhanced)** 的扩展，目前是早期 Alpha 版，首个版本 [0.1.0-alpha](https://github.com/Lewewe/HyperRear/releases/tag/v0.1.0-alpha) 已在 Releases 页面发布。
 
 播放音乐时在背屏下滑，原本出现的是小米自带的音乐卡片，而且只有系统名单里的应用才有。HyperRear 把这里换成了自己的播放器，任何播放音乐的应用都能用，封面动画也和 HyperMusicCover-Enhanced 一样。
 
@@ -25,6 +25,8 @@
 | 🎚️ **HyperOS 控件** | 系统自带的动画按钮和发光进度条，拖动进度条即可跳转 |
 | 🎤 **歌词与频谱** | 都来自 HyperMusicCover-Enhanced。点歌词按钮，封面就换成歌词 |
 | ⭕ **摄像头圆环** | 调音量时，上方摄像头周围会出现音量环。打开歌词时，进度条会变成下方摄像头周围的圆环 |
+| 🔔 **通知胶囊** | 新通知会从卡片右上角展开成一个胶囊，不再占满整个背屏 |
+| 🔋 **休息** | 一分钟无操作后，背屏会降低刷新率，等待时长可以自行调整 |
 | 🌫️ **封面背景** | 卡片背后是当前封面的模糊效果 |
 
 之后还会加入：背屏息屏显示的样式。
@@ -35,17 +37,19 @@
 - 已解锁 Bootloader、Root 和 LSPosed
 - 使用相同签名的 HyperMusicCover-Enhanced
 
-## 构建与安装
+## 安装
+
+1. 在 HyperMusicCover-Enhanced 的 **扩展** 页面，从 HyperRear 卡片下载 APK，或前往 [Releases](https://github.com/Lewewe/HyperRear/releases) 下载，然后打开 **扩展**。
+2. 按 HyperRear 卡片的提示操作：在 LSPosed 中启用，批准 **com.xiaomi.subscreencenter** 作用域，再让它重启背屏。
+3. 播放音乐，在背屏下滑。
+
+在 **扩展** 里的 HyperRear 页面，可以分别开关播放器、音量环和进度环，并设置背屏进入休息前的等待时长。
+
+如需自行构建：
 
 ```sh
 ./gradlew assembleRelease
 ```
-
-1. 安装 APK，然后打开 HyperMusicCover-Enhanced，进入 **扩展**。
-2. 按 HyperRear 卡片的提示操作：在 LSPosed 中启用，批准 **com.xiaomi.subscreencenter** 作用域，再让它重启背屏。
-3. 播放音乐，在背屏下滑。
-
-在 **扩展** 里的 HyperRear 页面，可以分别开关播放器、音量环和进度环。
 
 ## 状态
 
