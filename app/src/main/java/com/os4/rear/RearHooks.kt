@@ -41,6 +41,18 @@ class RearHooks : XposedModule() {
         runCatching { hookWhitelist(cl) }.onFailure { log(Log.ERROR, TAG, "whitelist hook failed", it) }
         runCatching { answerPing() }.onFailure { log(Log.ERROR, TAG, "ping receiver failed", it) }
         runCatching { hookNotification(cl) }.onFailure { log(Log.ERROR, TAG, "notification hook failed", it) }
+        runCatching { hookCameraSwipe(cl) }.onFailure { log(Log.ERROR, TAG, "camera swipe hook failed", it) }
+    }
+
+    /**
+     * The swipe from the left that opens the camera (Z1.b, CommonLaunchCameraGesture) asks `g()`
+     * whether it may start; while the player is on screen it may not, so a swipe on the card
+     * does not throw it into the camera.
+     */
+    private fun hookCameraSwipe(cl: ClassLoader) {
+        hook(cl.loadClass("Z1.b").getDeclaredMethod("g", android.view.MotionEvent::class.java)).intercept { chain ->
+            if (RearCardView.shownCard.get()?.onScreen() == true) false else chain.proceed()
+        }
     }
 
     /**

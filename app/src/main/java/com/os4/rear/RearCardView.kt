@@ -55,6 +55,17 @@ class RearCardView(
         notification.drawContent(c)
     }
 
+    private val visible = android.graphics.Rect()
+
+    /** On the rear screen now: shown, not faded out with its panel, and not paged away. */
+    fun onScreen(): Boolean {
+        if (!isAttachedToWindow || !isShown || !getGlobalVisibleRect(visible) || visible.isEmpty) return false
+        var v: View? = this
+        var alpha = 1f
+        while (v != null) { alpha *= v.alpha; v = v.parent as? View }
+        return alpha > 0.01f
+    }
+
     /** A new notification as a pill on this card; false when the card is not on screen to show it. */
     fun showNotification(title: String, text: String, icon: android.graphics.Bitmap?): Boolean {
         if (!isAttachedToWindow || !isShown) return false
