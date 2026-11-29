@@ -41,7 +41,8 @@
 
 1. 在 HyperMusicCover-Enhanced 的 **扩展** 页面，从 HyperRear 卡片下载 APK，或前往 [Releases](https://github.com/Lewewe/HyperRear/releases) 下载，然后打开 **扩展**。
 2. 按 HyperRear 卡片的提示操作：在 LSPosed 中启用，批准 **com.xiaomi.subscreencenter** 作用域，再让它重启背屏。
-3. 播放音乐，在背屏下滑。
+3. 在 HyperRear 页面打开 **背屏播放器**。它默认关闭，只能通过 HyperMusicCover-Enhanced 开启。
+4. 播放音乐，在背屏下滑。
 
 在 **扩展** 里的 HyperRear 页面，可以分别开关播放器、音量环和进度环，并设置背屏进入休息前的等待时长。
 

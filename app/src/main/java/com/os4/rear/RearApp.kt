@@ -9,7 +9,7 @@ import io.github.libxposed.service.XposedServiceHelper
 /** HyperRear's settings, written here through LSPosed and read by [RearHooks] in the rear launcher. */
 object RearSettings {
     const val GROUP = "settings"
-    /** Our card in place of the native music card. */
+    /** Our card in place of the native music card. Off until HMC-E's Extensions page turns it on. */
     const val ENABLED = "enabled"
     const val VOLUME_RING = "volumeRing"
     /** With the lyric open, the progress bar moves to a ring round the lower camera. */
@@ -24,7 +24,7 @@ object RearSettings {
     /** The module APK's modified time, as the loaded hook sees it: an older hook answers another. */
     const val APK_TIME = "apkTime"
 
-    fun enabled(p: SharedPreferences?) = p?.getBoolean(ENABLED, true) ?: true
+    fun enabled(p: SharedPreferences?) = p?.getBoolean(ENABLED, false) ?: false
     fun volumeRing(p: SharedPreferences?) = p?.getBoolean(VOLUME_RING, true) ?: true
     fun progressRing(p: SharedPreferences?) = p?.getBoolean(PROGRESS_RING, true) ?: true
     fun restSeconds(p: SharedPreferences?) = p?.getInt(REST_SECONDS, REST_DEFAULT) ?: REST_DEFAULT

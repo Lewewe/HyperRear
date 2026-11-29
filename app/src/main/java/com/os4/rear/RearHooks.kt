@@ -165,7 +165,9 @@ class RearHooks : XposedModule() {
         }
         hook(cl.loadClass("m2.a").getDeclaredMethod("c", String::class.java)).intercept { chain ->
             val native = chain.proceed() as Boolean
-            native || (chain.getArg(0) as String?).let { it != null && it.isNotEmpty() && it == topMediaPkg }
+            // Off, the rear screen keeps its own list too.
+            native || RearSettings.enabled(settings) &&
+                (chain.getArg(0) as String?).let { it != null && it.isNotEmpty() && it == topMediaPkg }
         }
     }
 
