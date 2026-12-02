@@ -83,7 +83,7 @@ class VolumeRing(private val view: View) {
 
     /** [w] x [h] is the whole rear screen. */
     fun draw(c: Canvas, w: Float, h: Float) {
-        if (!frac.isNaN()) ring.draw(c, w, h, LensRing.TOP_Y, shown, frac)
+        if (!frac.isNaN()) ring.draw(c, w, h, false, shown, frac)
     }
 
     companion object {
@@ -104,13 +104,16 @@ class LensRing(private val dens: Float) {
     private val node = RenderNode("lensRing")
     private val track = Paint(Paint.ANTI_ALIAS_FLAG).apply { style = Paint.Style.STROKE; color = Color.argb(70, 255, 255, 255) }
     private val level = Paint(Paint.ANTI_ALIAS_FLAG).apply { style = Paint.Style.STROKE; strokeCap = Paint.Cap.ROUND; color = Color.WHITE }
+    // A new blur per frame is an allocation per frame; steps of 0.25 px look the same.
+    private var blurStep = 0f
 
-    /** [w] x [h] is the whole rear screen; [lensY] the lens centre's share of its height. */
-    fun draw(c: Canvas, w: Float, h: Float, lensY: Float, shown: Float, frac: Float) {
+    /** [w] x [h] is the whole rear screen; [bottom] picks the lower lens. */
+    fun draw(c: Canvas, w: Float, h: Float, bottom: Boolean, shown: Float, frac: Float) {
         if (shown <= 0f || !c.isHardwareAccelerated) return
-        val cx = w * LENS_X
-        val cy = h * lensY
-        val lens = h * LENS_R
+        val cx = LENS_X
+        // The lower lens is the top one mirrored about the middle (the Pro Max's 447 = 596 - 149).
+        val cy = if (bottom) h - TOP_Y else TOP_Y
+        val lens = LENS_R
         val stroke = STROKE_DP * dens
         // Out of the lens: from under its edge to a gap beside it.
         val r = lens - stroke + (GAP_DP * dens + stroke * 1.5f) * shown
@@ -118,7 +121,11 @@ class LensRing(private val dens: Float) {
         level.strokeWidth = stroke
         val blur = BLUR_DP * dens * (1f - shown)
         node.setPosition(0, 0, w.toInt(), h.toInt())
-        node.setRenderEffect(if (blur > 0.5f) RenderEffect.createBlurEffect(blur, blur, Shader.TileMode.DECAL) else null)
+        val step = if (blur > 0.5f) Math.round(blur * 4f) / 4f else 0f
+        if (step != blurStep) {
+            blurStep = step
+            node.setRenderEffect(if (step > 0f) RenderEffect.createBlurEffect(step, step, Shader.TileMode.DECAL) else null)
+        }
         node.alpha = shown
         val rc = node.beginRecording()
         try {
@@ -129,14 +136,13 @@ class LensRing(private val dens: Float) {
     }
 
     companion object {
-        // The top lens on the rear screen, measured off the rear wallpaper picker's preview
-        // (the card 1043 px wide there): centre (147.8, 146.5), radius 128.7 of 904 x 572.
-        const val LENS_X = 147.8f / 904f
-        const val TOP_Y = 146.5f / 572f
-        // shortcut: the lower lens taken as the top one mirrored about the middle; measure it
-        // off the same preview if the ring sits off it.
-        const val BOTTOM_Y = 1f - TOP_Y
-        const val LENS_R = 128.7f / 572f
+        // The top lens in rear screen pixels; a share of the screen lands off it on the other model.
+        // 17 Pro (904 x 572): measured off the rear wallpaper picker's preview.
+        // 17 Pro Max (976 x 596): MiBackscreen's calibrated profile, found by zzzsw7's fork.
+        private val PRO_MAX = android.os.Build.DEVICE == "popsicle"
+        private val LENS_X = if (PRO_MAX) 148f else 147.8f
+        private val TOP_Y = if (PRO_MAX) 149f else 146.5f
+        private val LENS_R = if (PRO_MAX) 140.5f else 128.7f
         const val BLUR_DP = 10f
         private const val STROKE_DP = 3f
         private const val GAP_DP = 0f
