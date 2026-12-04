@@ -3,7 +3,7 @@
 <resources>
     <string name="player">Rear screen player</string>
     <string name="player_summary">A redesigned player takes the place of the rear screen\'s music card, with lyrics and a visualizer powered by HMC-E. The rear screen blinks when this changes</string>
-    <string name="unsupported">Only supports the Xiaomi 17 Pro and Xiaomi 17 Pro Max</string>
+    <string name="unsupported">Only supports the Xiaomi 17 Pro, 17 Pro Max and 18 Pro</string>
     <string name="volume">Volume ring</string>
     <string name="volume_summary">A ring around the rear camera shows the volume as it changes, so you see the level at a glance</string>
     <string name="progress_ring">Progress ring with lyrics</string>
