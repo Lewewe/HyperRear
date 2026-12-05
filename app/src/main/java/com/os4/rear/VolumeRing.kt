@@ -143,7 +143,7 @@ class LensRing(private val dens: Float) {
         // (scale 0.952): lens edges x 111-360, top lens y 410-659, lower lens y 725-975.
         private val LENS = when (android.os.Build.DEVICE) {
             "popsicle" -> floatArrayOf(148f, 149f, 140.5f)
-            "madrid" -> floatArrayOf(147.1f, 147.1f, 118.5f)
+            "hongkong" -> floatArrayOf(147.1f, 147.1f, 118.5f)
             else -> floatArrayOf(147.8f, 146.5f, 128.7f)
         }
         private val LENS_X = LENS[0]

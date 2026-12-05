@@ -15,7 +15,7 @@
 </div>
 
 > [!IMPORTANT]
-> HyperRear is an extension of **[HyperMusicCover-Enhanced](https://github.com/Lewewe/HyperMusicCover-Enhanced)**. It's an early alpha. The latest build, [0.3.0-alpha](https://github.com/Lewewe/HyperRear/releases/tag/v0.3.0-alpha), is on the Releases page.
+> HyperRear is an extension of **[HyperMusicCover-Enhanced](https://github.com/Lewewe/HyperMusicCover-Enhanced)**. It's an early alpha. The latest build, [0.3.1-alpha](https://github.com/Lewewe/HyperRear/releases/tag/v0.3.1-alpha), is on the Releases page.
 
 Swipe down on the rear screen while music plays and you normally get Xiaomi's music card, which only shows up for apps on the system's list. HyperRear replaces it with a major redesign of the rear-screen music player: it works with any app that plays music, the cover moves the way it does in HyperMusicCover-Enhanced, and the lyrics and visualizer are powered by HMC-E.
 

@@ -17,7 +17,7 @@ import java.util.Locale
  */
 internal object Schema {
     /** The rear screen HyperRear is made for: the Xiaomi 17 Pro, 17 Pro Max and 18 Pro. */
-    private val DEVICES = setOf("pandora", "popsicle", "madrid")
+    private val DEVICES = setOf("pandora", "popsicle", "hongkong")
 
     fun build(context: Context, localeTag: String?): Bundle {
         val c = localeTag?.let { tag ->
