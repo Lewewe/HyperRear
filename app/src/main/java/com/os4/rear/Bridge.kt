@@ -28,8 +28,12 @@ class Bridge : ContentProvider() {
         val c = context ?: return null
         val uid = Binder.getCallingUid()
         if (method == "wake" && uid == 0) return Bundle()
-        val caller = c.packageManager.getPackagesForUid(uid)?.firstOrNull { it in HOSTS } ?: return null
-        if (c.packageManager.checkSignatures(caller, c.packageName) != PackageManager.SIGNATURE_MATCH) return null
+        // HyperOS can hide a signed host from package lookups during cross-app IPC.
+        if (!(uid >= android.os.Process.FIRST_APPLICATION_UID &&
+                c.checkCallingPermission(MANAGE_EXTENSION) == PackageManager.PERMISSION_GRANTED)) {
+            val caller = c.packageManager.getPackagesForUid(uid)?.firstOrNull { it in HOSTS } ?: return null
+            if (c.packageManager.checkSignatures(caller, c.packageName) != PackageManager.SIGNATURE_MATCH) return null
+        }
         when (method) {
             "configure" -> extras?.let { e ->
                 ScopeRequester.settings()?.edit()?.apply {
