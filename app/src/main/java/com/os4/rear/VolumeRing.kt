@@ -139,12 +139,16 @@ class LensRing(private val dens: Float) {
         // The top lens in rear screen pixels; a share of the screen lands off it on the other model.
         // 17 Pro (904 x 572): measured off the rear wallpaper picker's preview.
         // 17 Pro Max (976 x 596): MiBackscreen's calibrated profile, found by zzzsw7's fork.
-        // shortcut: the 18 Pro (madrid, 912 x 596) takes the 17 Pro Max's lens, the same screen
-        // height; measure it off a real 18 Pro if the rings sit off its lenses.
-        private val PRO_MAX = android.os.Build.DEVICE in setOf("popsicle", "madrid")
-        private val LENS_X = if (PRO_MAX) 148f else 147.8f
-        private val TOP_Y = if (PRO_MAX) 149f else 146.5f
-        private val LENS_R = if (PRO_MAX) 140.5f else 128.7f
+        // 18 Pro (912 x 596): measured off its wallpaper picker's preview, the card 958 x 626 there
+        // (scale 0.952): lens edges x 111-360, top lens y 410-659, lower lens y 725-975.
+        private val LENS = when (android.os.Build.DEVICE) {
+            "popsicle" -> floatArrayOf(148f, 149f, 140.5f)
+            "madrid" -> floatArrayOf(147.1f, 147.1f, 118.5f)
+            else -> floatArrayOf(147.8f, 146.5f, 128.7f)
+        }
+        private val LENS_X = LENS[0]
+        private val TOP_Y = LENS[1]
+        private val LENS_R = LENS[2]
         const val BLUR_DP = 10f
         private const val STROKE_DP = 3f
         private const val GAP_DP = 0f
