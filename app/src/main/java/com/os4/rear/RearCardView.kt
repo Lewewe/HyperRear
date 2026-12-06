@@ -30,6 +30,8 @@ class RearCardView(
     private val progressRing: () -> Boolean = { true },
     /** Read each time the card is shown: HyperRear's rest delay in seconds, 0 for never. */
     private val restSeconds: () -> Int = { RearSettings.REST_DEFAULT },
+    /** Read each frame: HyperRear's pure black rest setting. */
+    private val restOled: () -> Boolean = { false },
     /** Read each frame: the lyrics' size in % of its default. */
     private val lyricsSize: () -> Int = { RearSettings.LYRICS_SIZE_DEFAULT },
 ) : android.widget.FrameLayout(context) {
@@ -312,7 +314,7 @@ class RearCardView(
             c.drawRenderNode(node)
             c.drawColor(Color.argb(DIM_ALPHA, 0, 0, 0))
         }
-        if (dimT > 0f) c.drawColor(Color.argb((255 * REST_DIM * dimT).toInt(), 0, 0, 0))
+        if (dimT > 0f) c.drawColor(Color.argb((255 * (if (restOled()) 1f else REST_DIM) * dimT).toInt(), 0, 0, 0))
         if (dimT > 0f && (dimT < 1f || lift > 0f)) invalidate()
         val left = cameraLeft()
         c.save()

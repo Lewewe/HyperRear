@@ -8,6 +8,8 @@
     <string name="volume_summary">A ring around the rear camera shows the volume as it changes, so you see the level at a glance</string>
     <string name="progress_ring">Progress ring with lyrics</string>
     <string name="progress_ring_summary">With the lyrics open, the progress bar becomes a ring round the lower camera, giving the lyrics more room</string>
+    <string name="rest_oled">Pure black at rest</string>
+    <string name="rest_oled_summary">Once Rest after kicks in, the backdrop fades to pure black instead of dimming, so the rear OLED switches those pixels off for even longer battery life</string>
     <string name="lyrics_size">Lyrics size</string>
     <string name="lyrics_size_summary">Make the rear screen lyrics bigger or smaller, so every line reads at a glance</string>
     <string name="rest">Rest after</string>

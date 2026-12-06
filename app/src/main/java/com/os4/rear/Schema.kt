@@ -55,6 +55,7 @@ internal object Schema {
                 putInt("max", 3600)
                 putString("warning", c.getString(R.string.rest_never_warning))
             },
+            item("switch", RearSettings.REST_OLED, R.string.rest_oled, R.string.rest_oled_summary),
         )
         return Bundle().apply {
             // HMC-E trusts this over its own device list once HyperRear is installed.
