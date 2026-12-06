@@ -44,6 +44,12 @@ internal object Schema {
             },
             item("switch", RearSettings.VOLUME_RING, R.string.volume, R.string.volume_summary),
             item("switch", RearSettings.PROGRESS_RING, R.string.progress_ring, R.string.progress_ring_summary),
+            item("slider", RearSettings.LYRICS_SIZE, R.string.lyrics_size, R.string.lyrics_size_summary) {
+                putInt("min", 50)
+                putInt("max", 200)
+                putInt("detent", RearSettings.LYRICS_SIZE_DEFAULT)
+                putString("unit", "%")
+            },
             item("time", RearSettings.REST_SECONDS, R.string.rest, R.string.rest_summary) {
                 putInt("min", 10)
                 putInt("max", 3600)

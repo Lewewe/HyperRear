@@ -30,6 +30,8 @@ class RearCardView(
     private val progressRing: () -> Boolean = { true },
     /** Read each time the card is shown: HyperRear's rest delay in seconds, 0 for never. */
     private val restSeconds: () -> Int = { RearSettings.REST_DEFAULT },
+    /** Read each frame: the lyrics' size in % of its default. */
+    private val lyricsSize: () -> Int = { RearSettings.LYRICS_SIZE_DEFAULT },
 ) : android.widget.FrameLayout(context) {
     private val dens = resources.displayMetrics.density
     private val player = RearPlayer(context, dens) { invalidate() }
@@ -298,6 +300,8 @@ class RearCardView(
         c.save()
         c.translate(left, 0f)
         player.clockAlpha = clockAlpha()
+        // Every frame: the remote prefs are in memory, so a change on HMC-E's slider shows live.
+        player.lyricsSize = lyricsSize() / 100f
         player.draw(c, w - left, h, w)
         c.restore()
         volume.draw(c, w, h)
