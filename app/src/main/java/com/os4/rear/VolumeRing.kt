@@ -139,12 +139,13 @@ class LensRing(private val dens: Float) {
         // The top lens in rear screen pixels; a share of the screen lands off it on the other model.
         // 17 Pro (904 x 572): the user's on-device calibration (HyperRear_pandora export), with
         // a thinner 1.5 dp ring; the lower lens it found at 424 = 572 - 148, the mirror.
-        // 17 Pro Max (976 x 596): MiBackscreen's calibrated profile, found by zzzsw7's fork.
+        // 17 Pro Max (976 x 596): MiBackscreen's calibrated profile, found by zzzsw7's fork; a 2 dp
+        // ring so the whole stroke stays on the panel round the lens.
         // 18 Pro (912 x 596): 行啊您's on-device calibration (coolapk.com/u/12689680); the lower lens at 448 = 596 - 148.
         // The lower lens comes out about 1 px wider on both phones (and in Xiaomi's own preview art),
         // so each ring gets its own radius: x, top y, upper radius, stroke dp, lower radius.
         private val LENS = when (android.os.Build.DEVICE) {
-            "popsicle" -> floatArrayOf(148f, 149f, 140.5f, 3f, 140.5f)
+            "popsicle" -> floatArrayOf(148f, 149f, 140.5f, 2f, 140.5f)
             "hongkong" -> floatArrayOf(148f, 148f, 123f, 3f, 124f)
             else -> floatArrayOf(148f, 148f, 132.7f, 1.5f, 133f)
         }
