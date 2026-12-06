@@ -128,7 +128,14 @@ class RearCardView(
         }.getOrDefault(30f)
     }
 
+    /** The dim a touch found, and when: it lifts from there instead of all at once. */
+    private var shownDim = 0f
+    private var liftFrom = 0f
+    private var liftAt = 0L
+
     private fun wake() {
+        liftFrom = shownDim
+        liftAt = android.os.SystemClock.uptimeMillis()
         awakeUntil = android.os.SystemClock.uptimeMillis().let { if (restAfterMs == Long.MAX_VALUE) Long.MAX_VALUE else it + restAfterMs }
         if (resting) rest(false)
         invalidate()
@@ -284,9 +291,13 @@ class RearCardView(
 
     override fun onDraw(c: Canvas) {
         // As HyperImmersive's StandBy: past the delay the backdrop fades down, then the card rests.
-        val dimT = if (awakeUntil == Long.MAX_VALUE) 0f
-            else ((android.os.SystemClock.uptimeMillis() - awakeUntil) / REST_FADE_MS.toFloat()).coerceIn(0f, 1f)
-        if (!resting && dimT >= 1f) rest(true)
+        val now = android.os.SystemClock.uptimeMillis()
+        val down = if (awakeUntil == Long.MAX_VALUE) 0f
+            else ((now - awakeUntil) / REST_FADE_MS.toFloat()).coerceIn(0f, 1f)
+        if (!resting && down >= 1f) rest(true)
+        val lift = liftFrom * (1f - ((now - liftAt) / LIFT_MS.toFloat()).coerceIn(0f, 1f))
+        val dimT = maxOf(down, lift)
+        shownDim = dimT
         val w = width.toFloat()
         val h = height.toFloat()
         c.drawColor(Color.BLACK)
@@ -302,7 +313,7 @@ class RearCardView(
             c.drawColor(Color.argb(DIM_ALPHA, 0, 0, 0))
         }
         if (dimT > 0f) c.drawColor(Color.argb((255 * REST_DIM * dimT).toInt(), 0, 0, 0))
-        if (dimT > 0f && dimT < 1f) invalidate()
+        if (dimT > 0f && (dimT < 1f || lift > 0f)) invalidate()
         val left = cameraLeft()
         c.save()
         c.translate(left, 0f)
@@ -362,5 +373,7 @@ class RearCardView(
         /** HyperImmersive's burn-in dimming: the backdrop down by this, over this long. */
         private const val REST_DIM = 0.8f
         private const val REST_FADE_MS = 1_200L
+        /** A touch lifts the dim over this, so the backdrop does not flash up. */
+        private const val LIFT_MS = 450L
     }
 }
