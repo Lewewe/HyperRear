@@ -113,7 +113,7 @@ class LensRing(private val dens: Float) {
         val cx = LENS_X
         // The lower lens is the top one mirrored about the middle (the Pro Max's 447 = 596 - 149).
         val cy = if (bottom) h - TOP_Y else TOP_Y
-        val lens = LENS_R
+        val lens = if (bottom) LOWER_R else LENS_R
         val stroke = STROKE_DP * dens
         // Out of the lens: from under its edge to a gap beside it.
         val r = lens - stroke + (GAP_DP * dens + stroke * 1.5f) * shown
@@ -140,17 +140,19 @@ class LensRing(private val dens: Float) {
         // 17 Pro (904 x 572): the user's on-device calibration (HyperRear_pandora export), with
         // a thinner 1.5 dp ring; the lower lens it found at 424 = 572 - 148, the mirror.
         // 17 Pro Max (976 x 596): MiBackscreen's calibrated profile, found by zzzsw7's fork.
-        // 18 Pro (912 x 596): measured off its wallpaper picker's preview, the card 958 x 626 there
-        // (scale 0.952): lens edges x 111-360, top lens y 410-659, lower lens y 725-975.
+        // 18 Pro (912 x 596): an 18 Pro user's on-device calibration; the lower lens at 448 = 596 - 148.
+        // The lower lens comes out about 1 px wider on both phones (and in Xiaomi's own preview art),
+        // so each ring gets its own radius: x, top y, upper radius, stroke dp, lower radius.
         private val LENS = when (android.os.Build.DEVICE) {
-            "popsicle" -> floatArrayOf(148f, 149f, 140.5f, 3f)
-            "hongkong" -> floatArrayOf(147.1f, 147.1f, 118.5f, 3f)
-            else -> floatArrayOf(148f, 148f, 132.7f, 1.5f)
+            "popsicle" -> floatArrayOf(148f, 149f, 140.5f, 3f, 140.5f)
+            "hongkong" -> floatArrayOf(148f, 148f, 123f, 3f, 124f)
+            else -> floatArrayOf(148f, 148f, 132.7f, 1.5f, 133f)
         }
         private val LENS_X = LENS[0]
         private val TOP_Y = LENS[1]
         private val LENS_R = LENS[2]
         private val STROKE_DP = LENS[3]
+        private val LOWER_R = LENS[4]
         const val BLUR_DP = 10f
         private const val GAP_DP = 0f
     }
