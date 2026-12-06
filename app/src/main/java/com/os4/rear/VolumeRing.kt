@@ -137,20 +137,21 @@ class LensRing(private val dens: Float) {
 
     companion object {
         // The top lens in rear screen pixels; a share of the screen lands off it on the other model.
-        // 17 Pro (904 x 572): measured off the rear wallpaper picker's preview.
+        // 17 Pro (904 x 572): the user's on-device calibration (HyperRear_pandora export), with
+        // a thinner 1.5 dp ring; the lower lens it found at 424 = 572 - 148, the mirror.
         // 17 Pro Max (976 x 596): MiBackscreen's calibrated profile, found by zzzsw7's fork.
         // 18 Pro (912 x 596): measured off its wallpaper picker's preview, the card 958 x 626 there
         // (scale 0.952): lens edges x 111-360, top lens y 410-659, lower lens y 725-975.
         private val LENS = when (android.os.Build.DEVICE) {
-            "popsicle" -> floatArrayOf(148f, 149f, 140.5f)
-            "hongkong" -> floatArrayOf(147.1f, 147.1f, 118.5f)
-            else -> floatArrayOf(147.8f, 146.5f, 128.7f)
+            "popsicle" -> floatArrayOf(148f, 149f, 140.5f, 3f)
+            "hongkong" -> floatArrayOf(147.1f, 147.1f, 118.5f, 3f)
+            else -> floatArrayOf(148f, 148f, 132.7f, 1.5f)
         }
         private val LENS_X = LENS[0]
         private val TOP_Y = LENS[1]
         private val LENS_R = LENS[2]
+        private val STROKE_DP = LENS[3]
         const val BLUR_DP = 10f
-        private const val STROKE_DP = 3f
         private const val GAP_DP = 0f
     }
 }
