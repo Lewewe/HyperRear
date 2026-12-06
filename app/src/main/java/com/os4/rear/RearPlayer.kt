@@ -694,6 +694,10 @@ class RearPlayer(private val context: android.content.Context, private val dens:
 
     /** HyperRear's progress ring setting, set by the card when it is shown. */
     var progressRing = false
+    /** Resting: the lyrics jump to each line instead of scrolling, as HyperImmersive's do. */
+    var idle: Boolean
+        get() = flow.idle
+        set(value) { flow.idle = value }
     /** HyperRear's lyrics size setting, 1 for the default. */
     var lyricsSize = 1f
     /** How far out of the lower camera the progress ring is, for the card to draw. */
