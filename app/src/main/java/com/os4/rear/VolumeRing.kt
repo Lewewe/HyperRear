@@ -142,11 +142,14 @@ class LensRing(private val dens: Float) {
         // 17 Pro Max (976 x 596): MiBackscreen's calibrated profile, found by zzzsw7's fork; a 2 dp
         // ring so the whole stroke stays on the panel round the lens.
         // 18 Pro (912 x 596): 行啊您's on-device calibration (coolapk.com/u/12689680); the lower lens at 448 = 596 - 148.
+        // 18 Pro Max (976 x 596): centres and stroke from the user; radii a circle fit to the lenses in
+        // its 智能伙伴 settings preview, not yet checked on a real phone.
         // The lower lens comes out about 1 px wider on both phones (and in Xiaomi's own preview art),
         // so each ring gets its own radius: x, top y, upper radius, stroke dp, lower radius.
         private val LENS = when (android.os.Build.DEVICE) {
             "popsicle" -> floatArrayOf(148f, 149f, 140.5f, 2f, 140.5f)
             "hongkong" -> floatArrayOf(148f, 148f, 123f, 3f, 124f)
+            "madrid" -> floatArrayOf(147f, 147f, 133.5f, 4f, 133f)
             else -> floatArrayOf(148f, 148f, 132.7f, 1.5f, 133f)
         }
         private val LENS_X = LENS[0]

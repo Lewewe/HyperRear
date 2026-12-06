@@ -16,8 +16,8 @@ import java.util.Locale
  * Strings come in [localeTag], HMC-E's own language.
  */
 internal object Schema {
-    /** The rear screen HyperRear is made for: the Xiaomi 17 Pro, 17 Pro Max and 18 Pro. */
-    private val DEVICES = setOf("pandora", "popsicle", "hongkong")
+    /** The rear screen HyperRear is made for: the Xiaomi 17 Pro, 17 Pro Max, 18 Pro and 18 Pro Max. */
+    private val DEVICES = setOf("pandora", "popsicle", "hongkong", "madrid")
 
     fun build(context: Context, localeTag: String?): Bundle {
         val c = localeTag?.let { tag ->

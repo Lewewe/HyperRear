@@ -3,7 +3,7 @@
 <div align="center">
   <img src="docs/images/app-icon.png" alt="HyperRear app icon" width="128" height="128" />
   <h1>HyperRear</h1>
-  <p><strong>A redesigned rear-screen music player for the Xiaomi 17 Pro series and Xiaomi 18 Pro</strong></p>
+  <p><strong>A redesigned rear-screen music player for the Xiaomi 17 Pro and 18 Pro series</strong></p>
   <p>
     <a href="https://t.me/HyperMusicCoverEnhanced"><img alt="Official Telegram group" src="https://img.shields.io/badge/Telegram-Official_group-26A5E4?style=flat-square&amp;logo=telegram" /></a>
     <a href="https://t.me/HyperMusicCoverEnhancedChannel"><img alt="Official Telegram channel" src="https://img.shields.io/badge/Telegram-Official_channel-26A5E4?style=flat-square&amp;logo=telegram" /></a>
@@ -36,7 +36,7 @@ Still to come: a look for the rear always-on display.
 
 ## Requirements
 
-- Xiaomi 17 Pro (tested), 17 Pro Max or 18 Pro (untested), on HyperOS 4
+- Xiaomi 17 Pro (tested), 17 Pro Max, 18 Pro or 18 Pro Max (untested), on HyperOS 4
 - An unlocked bootloader, root and LSPosed
 - HyperMusicCover-Enhanced, signed with the same key
 
