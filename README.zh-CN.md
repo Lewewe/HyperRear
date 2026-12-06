@@ -15,7 +15,7 @@
 </div>
 
 > [!IMPORTANT]
-> HyperRear 是 **[HyperMusicCover-Enhanced](https://github.com/Lewewe/HyperMusicCover-Enhanced)** 的扩展，目前是早期 Alpha 版，最新版本 [0.3.1-alpha](https://github.com/Lewewe/HyperRear/releases/tag/v0.3.1-alpha) 已在 Releases 页面发布。
+> HyperRear 是 **[HyperMusicCover-Enhanced](https://github.com/Lewewe/HyperMusicCover-Enhanced)** 的扩展，现已进入 Beta 阶段，最新版本 [0.4.0-beta](https://github.com/Lewewe/HyperRear/releases/tag/v0.4.0-beta) 已在 Releases 页面发布。
 
 播放音乐时在背屏下滑，原本出现的是小米自带的音乐卡片，而且只有系统名单里的应用才有。HyperRear 把它换成全面重新设计的背屏播放器：任何播放音乐的应用都能用，封面动画和 HyperMusicCover-Enhanced 一样，歌词和频谱由 HMC-E 提供。
 
@@ -26,10 +26,10 @@
 | 🎵 **所有播放器** | 任何播放音乐的应用都会显示卡片，不再局限于小米的名单 |
 | 🖼️ **封面** | 暂停时缩小，切歌时翻转，和 HyperMusicCover-Enhanced 一样 |
 | 🎚️ **HyperOS 控件** | 系统自带的动画按钮和发光进度条，拖动进度条即可跳转 |
-| 🎤 **歌词与频谱** | 都来自 HyperMusicCover-Enhanced。点歌词按钮，封面就换成歌词 |
+| 🎤 **歌词与频谱** | 都来自 HyperMusicCover-Enhanced。点歌词按钮，封面就换成歌词，字号可自行调整 |
 | ⭕ **摄像头圆环** | 调音量时，上方摄像头周围会出现音量环。打开歌词时，进度条会变成下方摄像头周围的圆环 |
 | 🔔 **通知胶囊** | 像 iOS 灵动岛一样，新通知会从卡片右上角展开成一个胶囊，不再占满整个背屏 |
-| 🔋 **休息** | 一分钟无操作后，背屏会降低刷新率，等待时长可以自行调整 |
+| 🔋 **休息** | 参考 HyperImmersive，一分钟无操作后，背屏会降低刷新率、调暗背景并让歌词静止——也可以直接纯黑，更适合 OLED。轻触即可平滑恢复，等待时长可以自行调整 |
 | 🌫️ **封面背景** | 卡片背后是当前封面的模糊效果 |
 
 之后还会加入：背屏息屏显示的样式。
@@ -57,7 +57,7 @@
 
 ## 状态
 
-Alpha 版，已在小米 17 Pro 上测试。HyperRear 适配的是背屏应用的某一个版本，系统更新后可能暂时失效，等 HyperRear 跟进。失效时会回到系统原生卡片。
+Beta 版，已在小米 17 Pro 上测试。HyperRear 适配的是背屏应用的某一个版本，系统更新后可能暂时失效，等 HyperRear 跟进。失效时会回到系统原生卡片。
 
 ## 致谢
 

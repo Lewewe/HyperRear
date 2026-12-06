@@ -20,8 +20,8 @@ android {
         applicationId = "com.yzc26623.HyperRear"
         minSdk = 35
         targetSdk = 37
-        versionCode = 7
-        versionName = "0.3.3-alpha"
+        versionCode = 8
+        versionName = "0.4.0-beta"
     }
     signingConfigs {
         if (releaseStorePath != null) {

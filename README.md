@@ -15,7 +15,7 @@
 </div>
 
 > [!IMPORTANT]
-> HyperRear is an extension of **[HyperMusicCover-Enhanced](https://github.com/Lewewe/HyperMusicCover-Enhanced)**. It's an early alpha. The latest build, [0.3.1-alpha](https://github.com/Lewewe/HyperRear/releases/tag/v0.3.1-alpha), is on the Releases page.
+> HyperRear is an extension of **[HyperMusicCover-Enhanced](https://github.com/Lewewe/HyperMusicCover-Enhanced)**. It's now in beta. The latest build, [0.4.0-beta](https://github.com/Lewewe/HyperRear/releases/tag/v0.4.0-beta), is on the Releases page.
 
 Swipe down on the rear screen while music plays and you normally get Xiaomi's music card, which only shows up for apps on the system's list. HyperRear replaces it with a major redesign of the rear-screen music player: it works with any app that plays music, the cover moves the way it does in HyperMusicCover-Enhanced, and the lyrics and visualizer are powered by HMC-E.
 
@@ -26,10 +26,10 @@ Swipe down on the rear screen while music plays and you normally get Xiaomi's mu
 | 🎵 **Every player** | The card appears for any app that plays music, not just the ones on Xiaomi's list |
 | 🖼️ **Artwork** | The cover shrinks when you pause and turns over when the track changes, as in HyperMusicCover-Enhanced |
 | 🎚️ **HyperOS controls** | The system's own animated buttons and glowing seek bar. Drag the bar to seek |
-| 🎤 **Lyrics and visualizer** | Both come from HyperMusicCover-Enhanced. Tap the lyrics button to swap the cover for the lyrics |
+| 🎤 **Lyrics and visualizer** | Both come from HyperMusicCover-Enhanced. Tap the lyrics button to swap the cover for the lyrics, at the size you pick |
 | ⭕ **Camera rings** | A ring round the top camera shows the volume when you change it. With the lyrics open, the seek bar moves to a ring round the lower camera |
 | 🔔 **Notification pill** | Like iOS Dynamic Island, a new notification grows out of the card's top right corner instead of covering the whole rear screen |
-| 🔋 **Rest** | After a minute without a touch the rear screen drops to a lower refresh rate. The delay is yours to change |
+| 🔋 **Rest** | Like HyperImmersive, after a minute without a touch the rear screen drops its refresh rate, dims the backdrop and holds the lyrics still — or goes pure black for OLED. A touch brings it back smoothly. The delay is yours to change |
 | 🌫️ **Artwork backdrop** | The current cover, blurred behind the card |
 
 Still to come: a look for the rear always-on display.
@@ -57,7 +57,7 @@ To build it yourself instead:
 
 ## Status
 
-Alpha, tested on the Xiaomi 17 Pro. HyperRear hooks one specific version of the rear screen's app, so a system update can switch it off until HyperRear catches up. If that happens, you get the native card back.
+Beta, tested on the Xiaomi 17 Pro. HyperRear hooks one specific version of the rear screen's app, so a system update can switch it off until HyperRear catches up. If that happens, you get the native card back.
 
 ## Credits
 
