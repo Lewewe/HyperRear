@@ -62,5 +62,6 @@ Alpha 版，已在小米 17 Pro 上测试。HyperRear 适配的是背屏应用�
 ## 致谢
 
 - [Lewewe](https://github.com/Lewewe)：开发
+- [行啊您](https://www.coolapk.com/u/12689680)：在小米 18 Pro 实机上校准镜头环
 
 支持开发：[Ko-fi](https://ko-fi.com/yzc26623)（国际）· [爱发电](https://afdian.com/a/yzc26623)（中国大陆）· 许可证：[AGPL-3.0](LICENSE)

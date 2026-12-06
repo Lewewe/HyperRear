@@ -62,5 +62,6 @@ Alpha, tested on the Xiaomi 17 Pro. HyperRear hooks one specific version of the 
 ## Credits
 
 - [Lewewe](https://github.com/Lewewe): development
+- [行啊您](https://www.coolapk.com/u/12689680): Xiaomi 18 Pro ring calibration on a real phone
 
 Support development: [Ko-fi](https://ko-fi.com/yzc26623) (international) · [Afdian](https://afdian.com/a/yzc26623) (mainland China) · License: [AGPL-3.0](LICENSE)
