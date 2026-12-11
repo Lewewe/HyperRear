@@ -210,6 +210,9 @@ class RearHooks : XposedModule() {
                 // Xiaomi 17 Pro, versionCode 426092316.
                 Names("RELEASE-1.0.2609231642", "Z1.b", "Z1.d", "U1.h1", "U1.m1", "g2.b",
                     "q2.v", "q2.k", "q2.n", "K", "m2.d", "q", "m2.a"),
+                // Xiaomi 17 Pro OS4.0.10.0, versionCode 426110614.
+                Names("RELEASE-1.0.2611061453", "a2.b", "a2.d", "V1.f1", "V1.k1", "h2.b",
+                    "r2.v", "r2.k", "r2.n", "K", "n2.d", "q", "n2.a"),
                 // Xiaomi 17 Pro Max OS4.0.6.0.XPBCNXM, versionCode 426091419.
                 Names("RELEASE-1.0.2609141923", "p2.b", "p2.c", "k2.H0", "k2.L0", "v2.b",
                     "E2.w", "E2.j", "E2.n", "J", "A2.g", "o", "A2.a"),
