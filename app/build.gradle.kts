@@ -20,6 +20,8 @@ android {
         applicationId = "com.yzc26623.HyperRear"
         minSdk = 35
         targetSdk = 37
+        // The rear screens are all on arm64 phones; DexKit's other ABIs would only add size.
+        ndk { abiFilters += "arm64-v8a" }
         versionCode = 8
         versionName = "0.4.0-beta"
     }
@@ -50,4 +52,6 @@ android {
 dependencies {
     compileOnly("io.github.libxposed:api:102.0.0")
     implementation("io.github.libxposed:service:102.0.0")
+    // Finds the rear launcher's obfuscated classes on a build HyperRear has no names for yet.
+    implementation("org.luckypray:dexkit:2.3.1")
 }

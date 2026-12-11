@@ -28,6 +28,9 @@ object RearSettings {
     /** The rear launcher answers this ordered broadcast while [RearHooks] is loaded there. */
     const val PING = "com.os4.rear.PING"
     const val LOADED = 1
+    /** The answer while the hook stays out, with the reason in [PROBLEM]. */
+    const val NOT_HOOKED = 2
+    const val PROBLEM = "problem"
     /** The module APK's modified time, as the loaded hook sees it: an older hook answers another. */
     const val APK_TIME = "apkTime"
 
