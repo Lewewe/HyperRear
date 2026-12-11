@@ -57,7 +57,7 @@ To build it yourself instead:
 
 ## Status
 
-Beta, tested on the Xiaomi 17 Pro. HyperRear hooks one specific version of the rear screen's app, so a system update can switch it off until HyperRear catches up. If that happens, you get the native card back.
+Beta, tested on the Xiaomi 17 Pro. The rear screen's app changes with system updates. HyperRear knows the builds it was tested on and looks up the names it needs on newer ones, so most updates keep working. If it can't find them, or the rear screen crashes five times in a row, HyperRear steps aside and you get the native card back. HyperRear's card in HMC-E then says why and offers a **Report** button that sends the logs to the developer (this button comes with the next HMC-E update).
 
 ## Credits
 
