@@ -22,8 +22,8 @@ android {
         targetSdk = 37
         // The rear screens are all on arm64 phones; DexKit's other ABIs would only add size.
         ndk { abiFilters += "arm64-v8a" }
-        versionCode = 8
-        versionName = "0.4.0-beta"
+        versionCode = 9
+        versionName = "0.5.0-beta"
     }
     signingConfigs {
         if (releaseStorePath != null) {

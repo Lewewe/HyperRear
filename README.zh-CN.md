@@ -15,7 +15,7 @@
 </div>
 
 > [!IMPORTANT]
-> HyperRear 是 **[HyperMusicCover-Enhanced](https://github.com/Lewewe/HyperMusicCover-Enhanced)** 的扩展，现已进入 Beta 阶段，最新版本 [0.4.0-beta](https://github.com/Lewewe/HyperRear/releases/tag/v0.4.0-beta) 已在 Releases 页面发布。
+> HyperRear 是 **[HyperMusicCover-Enhanced](https://github.com/Lewewe/HyperMusicCover-Enhanced)** 的扩展，现已进入 Beta 阶段，最新版本 [0.5.0-beta](https://github.com/Lewewe/HyperRear/releases/tag/v0.5.0-beta) 已在 Releases 页面发布。
 
 播放音乐时在背屏下滑，原本出现的是小米自带的音乐卡片，而且只有系统名单里的应用才有。HyperRear 把它换成全面重新设计的背屏播放器：任何播放音乐的应用都能用，封面动画和 HyperMusicCover-Enhanced 一样，歌词和频谱由 HMC-E 提供。
 
