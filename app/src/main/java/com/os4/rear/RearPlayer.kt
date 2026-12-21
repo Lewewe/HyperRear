@@ -313,15 +313,16 @@ class RearPlayer(private val context: android.content.Context, private val dens:
         val inT = if (out == null) swap else ((swap - 0.15f) / 0.85f).coerceIn(0f, 1f)
         if (stepMotion()) invalidate()
         stepLyrics()
-        val lt = lyricsT
+        stepNativePage()
+        val lt = if (xiaomiLyrics) 1f - nativeMusic else lyricsT
         val box = h * VIS_W
         // Unbounded: the cover's shadow reaches past its row, and a bound cut it while the lyric faded.
         val layer = if (lt > 0f) c.saveLayerAlpha(null, (255 * (1f - lt)).toInt()) else -1
         if (lt < 1f) {
             // Opening the lyric, the cover row sinks into the middle of the panel as it fades.
             c.save()
-            val k = 1f - LYRICS_SHRINK * lt
-            c.scale(k, k, w / 2f, cy)
+            val k = 1f - (if (xiaomiLyrics) .05f else LYRICS_SHRINK) * lt
+            c.scale(k, k, w / 2f, if (xiaomiLyrics) h / 2f else cy)
             drawCover(c, side, radius, scale, out, cur, inT, cx, cy)
             val textLeft = margin + side + h * 0.055f
             val textW = w - textLeft - margin - (if (Spectrum.connected || lyricsBtn > 0f) box * 1.3f else 0f)
@@ -340,7 +341,7 @@ class RearPlayer(private val context: android.content.Context, private val dens:
         val clockH = drawClock(c, sideX, top)
         drawVisualizer(c, sideX, (top + clockH + iconTop) / 2f, box, if (cur != null) 1f else 0f)
         drawLyricsButton(c, sideX, iconTop + lyricsIcon.height(lyricsSide) / 2f, lyricsSide)
-        if (lt > 0f && lyricsWanted) {
+        if (!xiaomiLyrics && lt > 0f && lyricsWanted) {
             flow.sizeScale = LYRICS_SCALE * lyricsSize
             // It grows out of the middle as the cover row leaves, and sinks back as it returns.
             // From the panel's top edge, so the rows under the sung line stay above the bar; with
@@ -370,12 +371,17 @@ class RearPlayer(private val context: android.content.Context, private val dens:
         // With the progress ring on, opening the lyric fades and blurs the bar out, then the ring
         // comes out of the lower camera; closing it runs the other way.
         val barShown: Float
-        if (!progressRing) { barShown = 1f; ringShown = 0f } else if (ringUp) {
+        if (!(progressRing || xiaomiLyrics)) { barShown = 1f; ringShown = 0f } else if (ringUp) {
             barShown = 1f - ringEase.getInterpolation(ringT.coerceIn(0f, 1f))
             ringShown = ringEase.getInterpolation((ringT - 1f).coerceIn(0f, 1f))
         } else {
             ringShown = 1f - ringEase.getInterpolation((2f - ringT).coerceIn(0f, 1f))
             barShown = ringEase.getInterpolation((1f - ringT).coerceIn(0f, 1f))
+        }
+        val controlsLayer = if (xiaomiLyrics) c.saveLayerAlpha(null, (255 * nativeMusic).toInt()) else -1
+        if (xiaomiLyrics) {
+            val k = .95f + .05f * nativeMusic
+            c.scale(k, k, w / 2f, h / 2f)
         }
         if (barShown >= 1f || !c.isHardwareAccelerated) drawProgress(c, barLeft, barW, h * BAR_Y, h, barAlpha * barShown)
         // Hidden, the bar still follows the track, its glides included: the ring shows the same place.
@@ -395,6 +401,11 @@ class RearPlayer(private val context: android.content.Context, private val dens:
             c.drawRenderNode(barNode)
         }
         drawControls(c, barLeft, barW, h * CONTROLS_Y, h)
+        if (controlsLayer >= 0) c.restoreToCount(controlsLayer)
+        if (xiaomiLyrics && lyricsOn) {
+            for (i in 0..2) buttons[i].setEmpty()
+            bar.setEmpty()
+        }
     }
 
     /**
@@ -566,6 +577,33 @@ class RearPlayer(private val context: android.content.Context, private val dens:
             c.drawRoundRect(x, cy - bh / 2f, x + width, cy + bh / 2f, width / 2f, width / 2f, visPaint)
         }
         visPaint.shader = null
+    }
+
+    var xiaomiLyrics = false
+    private var nativeTarget = false
+    private var nativeAt = 0L
+    private var nativeMusic = 1f
+    private var nativeLyric = 0f
+    private var nativeMusicFrom = 1f
+    private var nativeLyricFrom = 0f
+    val immersiveAlpha get() = if (xiaomiLyrics) nativeLyric else 0f
+
+    private fun stepNativePage() {
+        if (!xiaomiLyrics) {
+            nativeTarget = false; nativeMusic = 1f; nativeLyric = 0f; nativeAt = 0L
+            return
+        }
+        val now = SystemClock.uptimeMillis()
+        if (nativeTarget != lyricsOn) {
+            nativeTarget = lyricsOn; nativeAt = now
+            nativeMusicFrom = nativeMusic; nativeLyricFrom = nativeLyric
+        }
+        val elapsed = now - nativeAt
+        val out = XiaomiLyricsStyle.spring(elapsed, .95, .18).coerceIn(0f, 1f)
+        val into = XiaomiLyricsStyle.spring(elapsed - 100, .95, .35).coerceIn(0f, 1f)
+        nativeMusic = nativeMusicFrom + ((if (nativeTarget) 0f else 1f) - nativeMusicFrom) * (if (nativeTarget) out else into)
+        nativeLyric = nativeLyricFrom + ((if (nativeTarget) 1f else 0f) - nativeLyricFrom) * (if (nativeTarget) into else out)
+        if (nativeMusic != (if (nativeTarget) 0f else 1f) || nativeLyric != (if (nativeTarget) 1f else 0f)) invalidate()
     }
 
     private val flow = LyricsFlow(dens)

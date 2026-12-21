@@ -20,6 +20,7 @@ import kotlin.math.sin
 internal class GradientBackdrop {
     private val shader = runCatching { RuntimeShader(SHADER) }
         .onFailure { Log.w("HyperRear", "Gradient shader unavailable; keeping the artwork backdrop", it) }.getOrNull()
+    val colourShader get() = shader?.takeIf { level > 0f }
     private val paint = Paint().apply { shader = this@GradientBackdrop.shader }
     private var source: Bitmap? = null
     private val have = FloatArray(21)

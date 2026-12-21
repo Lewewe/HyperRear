@@ -39,6 +39,7 @@ class RearCardView(
     /** Applies to the whole card, including lyrics and the area around both cameras. */
     private val gradientBackground: () -> Boolean = { false },
     private val gradientStyle: () -> Int = { 0 },
+    private val xiaomiLyrics: () -> Boolean = { false },
 ) : android.widget.FrameLayout(context) {
     private val dens = resources.displayMetrics.density
     private val player = RearPlayer(context, dens) { invalidate() }
@@ -46,10 +47,12 @@ class RearCardView(
     private val volume = VolumeRing(this)
     private val progress = LensRing(dens)
     private val notification = NotificationPill(this)
+    private val immersive = XiaomiLyricsView(context)
     private var gradient: GradientBackdrop? = null
 
     init {
         setWillNotDraw(false)
+        addView(immersive, LayoutParams(LayoutParams.MATCH_PARENT, LayoutParams.MATCH_PARENT))
         addView(notification.back, LayoutParams(0, 0))
     }
 
@@ -193,9 +196,15 @@ class RearCardView(
     private var currentKey = ""
     private var mix = 1f
     private var fade: ValueAnimator? = null
+    private var reflection: RenderEffect? = null
+    private var reflectionMix = -1f
+    private var reflectionW = 0f
+    private var reflectionH = 0f
+
 
     /** Use raw artwork: HMC-E's composed backdrop already includes its own gradient. */
     private fun backdrop() {
+        reflection = null
         val next = RearMedia.art ?: return
         val key = RearMedia.key
         if (current != null && key == currentKey) { current = next; return }
@@ -225,6 +234,37 @@ class RearCardView(
         m.postTranslate((w - b.width * s) / 2f, (h - b.height * s) / 2f)
         artPaint.alpha = (255 * alpha).toInt()
         c.drawBitmap(b, m, artPaint)
+    }
+
+    /** Recompose the same artwork and colour field for the glyph mask, without screen readback or OEM APIs. */
+    private fun reflectionScene(w: Float, h: Float): RenderEffect? {
+        if (reflection == null || reflectionMix != mix || reflectionW != w || reflectionH != h) {
+            val cur = current ?: return null
+            fun art(b: Bitmap): RenderEffect {
+                val shader = android.graphics.BitmapShader(b, Shader.TileMode.CLAMP, Shader.TileMode.CLAMP)
+                val scale = max(w / b.width, h / b.height)
+                shader.setLocalMatrix(Matrix().apply {
+                    setScale(scale, scale)
+                    postTranslate((w - b.width * scale) / 2f, (h - b.height * scale) / 2f)
+                })
+                return RenderEffect.createShaderEffect(shader)
+            }
+            var image = art(cur)
+            outgoing?.let { old ->
+                val alpha = ColorMatrix().apply { setScale(1f, 1f, 1f, mix) }
+                image = RenderEffect.createBlendModeEffect(art(old),
+                    RenderEffect.createColorFilterEffect(ColorMatrixColorFilter(alpha), image), android.graphics.BlendMode.SRC_OVER)
+            }
+            val dim = 1f - DIM_ALPHA / 255f
+            reflection = RenderEffect.createColorFilterEffect(ColorMatrixColorFilter(ColorMatrix().apply {
+                setScale(dim, dim, dim, 1f)
+            }), RenderEffect.createChainEffect(ownLook, image))
+            reflectionMix = mix; reflectionW = w; reflectionH = h
+        }
+        val base = reflection ?: return null
+        return gradient?.colourShader?.let {
+            RenderEffect.createBlendModeEffect(base, RenderEffect.createShaderEffect(it), android.graphics.BlendMode.SRC_OVER)
+        } ?: base
     }
 
     // ------------------------------------------------------------------ the panel's clock
@@ -316,9 +356,12 @@ class RearCardView(
         c.translate(left, 0f)
         player.clockAlpha = clockAlpha()
         // Every frame: the remote prefs are in memory, so a change on HMC-E's slider shows live.
+        player.xiaomiLyrics = xiaomiLyrics()
         player.lyricsSize = lyricsSize() / 100f
         player.idle = resting
         player.draw(c, w - left, h, w)
+        immersive.present(player.immersiveAlpha, left,
+            player.lyricsSize, resting, if (player.immersiveAlpha > 0f) reflectionScene(w, h) else null)
         c.restore()
         volume.draw(c, w, h)
         progress.draw(c, w, h, true, player.ringShown, player.progressNow())

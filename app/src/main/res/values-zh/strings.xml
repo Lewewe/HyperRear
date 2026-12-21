@@ -1,5 +1,7 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources>
+    <string name="xiaomi_lyrics">小米沉浸歌词</string>
+    <string name="xiaomi_lyrics_summary">显示小米风格的全屏歌词、封面配色和材质反射，保留相机环和右侧按钮</string>
     <string name="gradient_background">渐变背景</string>
     <string name="gradient_background_summary">将 HMC-E 随专辑封面缓缓流动的色彩应用到整个背屏播放器和歌词背景</string>
     <string name="gradient_style">色彩样式</string>

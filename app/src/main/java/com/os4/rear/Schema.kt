@@ -46,6 +46,7 @@ internal object Schema {
             },
             item("switch", RearSettings.VOLUME_RING, R.string.volume, R.string.volume_summary),
             item("switch", RearSettings.PROGRESS_RING, R.string.progress_ring, R.string.progress_ring_summary),
+            item("switch", RearSettings.XIAOMI_LYRICS, R.string.xiaomi_lyrics, R.string.xiaomi_lyrics_summary),
             item("slider", RearSettings.LYRICS_SIZE, R.string.lyrics_size, R.string.lyrics_size_summary) {
                 putInt("min", 50)
                 putInt("max", 200)

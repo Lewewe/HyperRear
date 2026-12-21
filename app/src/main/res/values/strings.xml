@@ -1,6 +1,8 @@
 <?xml version="1.0" encoding="utf-8"?>
 <!-- Shown on HMC-E's Extensions page, which builds HyperRear's settings from Bridge's schema. -->
 <resources>
+    <string name="xiaomi_lyrics">Xiaomi immersive lyrics</string>
+    <string name="xiaomi_lyrics_summary">Use Xiaomi-style full-height lyrics with artwork colours and material reflections; keep camera rings and the right-side buttons</string>
     <string name="gradient_background">Gradient background</string>
     <string name="gradient_background_summary">HMC-E\'s moving artwork colours across the entire rear player and lyrics background</string>
     <string name="gradient_style">Colour style</string>

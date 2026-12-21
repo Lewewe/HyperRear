@@ -23,6 +23,8 @@ object RearSettings {
     const val REST_OLED = "restOled"
     const val GRADIENT_BACKGROUND = "gradientBackground"
     const val GRADIENT_STYLE = "gradientStyle"
+    /** Native-inspired full-height lyrics instead of the existing HMC-E layout. */
+    const val XIAOMI_LYRICS = "xiaomiLyrics"
     /** The lyrics' size on the card, in % of its default. */
     const val LYRICS_SIZE = "lyricsSize"
     const val LYRICS_SIZE_DEFAULT = 100
@@ -43,6 +45,7 @@ object RearSettings {
     fun restOled(p: SharedPreferences?) = p?.getBoolean(REST_OLED, false) ?: false
     fun gradientBackground(p: SharedPreferences?) = p?.getBoolean(GRADIENT_BACKGROUND, false) ?: false
     fun gradientStyle(p: SharedPreferences?) = (p?.getInt(GRADIENT_STYLE, 0) ?: 0).coerceIn(0, 1)
+    fun xiaomiLyrics(p: SharedPreferences?) = p?.getBoolean(XIAOMI_LYRICS, false) ?: false
     fun lyricsSize(p: SharedPreferences?) = p?.getInt(LYRICS_SIZE, LYRICS_SIZE_DEFAULT) ?: LYRICS_SIZE_DEFAULT
 }
 

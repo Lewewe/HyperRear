@@ -169,7 +169,8 @@ class RearHooks : XposedModule() {
                         .onFailure { log(Log.WARN, TAG, "double tap not held", it) }
                 }, { RearSettings.volumeRing(settings) }, { RearSettings.progressRing(settings) }, { RearSettings.restSeconds(settings) },
                     { RearSettings.restOled(settings) }, { RearSettings.lyricsSize(settings) },
-                    { RearSettings.gradientBackground(settings) }, { RearSettings.gradientStyle(settings) })
+                    { RearSettings.gradientBackground(settings) }, { RearSettings.gradientStyle(settings) },
+                    { RearSettings.xiaomiLyrics(settings) })
             } ?: native
         }
         // The notification card's K(view) passes its Bundle to the MAML view whenever the data

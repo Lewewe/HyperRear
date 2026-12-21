@@ -41,7 +41,7 @@ class Bridge : ContentProvider() {
             "configure" -> extras?.let { e ->
                 ScopeRequester.settings()?.edit()?.apply {
                     for (key in listOf(RearSettings.ENABLED, RearSettings.VOLUME_RING, RearSettings.PROGRESS_RING,
-                        RearSettings.REST_OLED, RearSettings.GRADIENT_BACKGROUND)) {
+                        RearSettings.REST_OLED, RearSettings.GRADIENT_BACKGROUND, RearSettings.XIAOMI_LYRICS)) {
                         if (e.containsKey(key)) putBoolean(key, e.getBoolean(key))
                     }
                     if (e.containsKey(RearSettings.LYRICS_SIZE)) {
@@ -106,6 +106,7 @@ class Bridge : ContentProvider() {
         putBoolean(RearSettings.GRADIENT_BACKGROUND, RearSettings.gradientBackground(settings))
         putInt(RearSettings.GRADIENT_STYLE, RearSettings.gradientStyle(settings))
         putInt(RearSettings.REST_SECONDS, RearSettings.restSeconds(settings))
+        putBoolean(RearSettings.XIAOMI_LYRICS, RearSettings.xiaomiLyrics(settings))
         putInt(RearSettings.LYRICS_SIZE, RearSettings.lyricsSize(settings))
     }
 
