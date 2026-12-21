@@ -83,7 +83,6 @@ class RearCardView(
         notification.show(title, text, icon)
         return true
     }
-    private val onHmc: () -> Unit = { backdrop(); invalidate() }
 
     override fun onAttachedToWindow() {
         super.onAttachedToWindow()
@@ -93,7 +92,6 @@ class RearCardView(
         player.progressRing = progressRing()
         restAfterMs = restSeconds().let { if (it <= 0) Long.MAX_VALUE else it * 1000L }
         wake()
-        HmcBackdrop.addListener(onHmc)
         Spectrum.start(context)
         post { takeClock() }
         player.snap()
@@ -105,7 +103,6 @@ class RearCardView(
         if (shownCard.get() === this) shownCard.clear()
         RearMedia.removeListener(onMedia)
         volume.detach()
-        HmcBackdrop.removeListener(onHmc)
         Spectrum.stop()
         giveClockBack()
         removeCallbacks(tick)
@@ -188,9 +185,6 @@ class RearCardView(
     private val ownLook = RenderEffect.createColorFilterEffect(
         ColorMatrixColorFilter(ColorMatrix().apply { setSaturation(1.35f) }),
         RenderEffect.createBlurEffect(BLUR_DP * dens, BLUR_DP * dens, Shader.TileMode.CLAMP))
-    /** HMC-E's backdrop is already a blur of colour: only softened. */
-    private val hmcLook = RenderEffect.createBlurEffect(6f * dens, 6f * dens, Shader.TileMode.CLAMP)
-    private var fromHmc = false
     private val node = RenderNode("backdrop").apply { setRenderEffect(ownLook) }
     private val artPaint = Paint(Paint.FILTER_BITMAP_FLAG)
     private val m = Matrix()
@@ -200,20 +194,10 @@ class RearCardView(
     private var mix = 1f
     private var fade: ValueAnimator? = null
 
-    /**
-     * HMC-E's lock screen backdrop when it has sent one, the cover blurred here otherwise. Same
-     * song, the picture is swapped in place; a new one comes in over the old (no dip).
-     */
+    /** Use raw artwork: HMC-E's composed backdrop already includes its own gradient. */
     private fun backdrop() {
-        val hmc = HmcBackdrop.bitmap
-        val useHmc = hmc != null
-        if (useHmc != fromHmc) {
-            fromHmc = useHmc
-            node.setRenderEffect(if (useHmc) hmcLook else ownLook)
-            currentKey = ""
-        }
-        val next = (if (useHmc) hmc else RearMedia.art) ?: return
-        val key = if (useHmc) HmcBackdrop.key else RearMedia.key
+        val next = RearMedia.art ?: return
+        val key = RearMedia.key
         if (current != null && key == currentKey) { current = next; return }
         currentKey = key
         outgoing = current

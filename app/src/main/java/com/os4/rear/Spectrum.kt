@@ -13,7 +13,7 @@ import android.os.SystemClock
 
 /**
  * What HyperMusicCover-Enhanced hands its extensions, for the rear card: five audio-reactive
- * levels, the lock screen's backdrop ([HmcBackdrop]) and the lyric ([HmcLyrics]).
+ * levels and the lyric ([HmcLyrics]).
  *
  * HMC-E already captures playback before volume in SystemUI and turns it into the five bars
  * its island and players show. Asked over its probe channel (`op extspectrum`), it pushes
@@ -55,11 +55,7 @@ object Spectrum {
     private val sink = object : Binder() {
         override fun onTransact(code: Int, data: Parcel, reply: Parcel?, flags: Int): Boolean {
             if (code == FIRST_CALL_TRANSACTION + 1) {
-                // The lock screen's backdrop for this track, composed by HMC-E.
-                val key = data.readString().orEmpty()
-                val bmp = runCatching { android.graphics.Bitmap.CREATOR.createFromParcel(data) }
-                    .getOrNull()
-                if (bmp != null) main.post { HmcBackdrop.set(key, bmp) }
+                // Ignore legacy composed backdrops: their baked-in gradient bypasses our toggle.
                 return true
             }
             if (code == FIRST_CALL_TRANSACTION + 2) {
