@@ -54,4 +54,5 @@ dependencies {
     implementation("io.github.libxposed:service:102.0.0")
     // Finds the rear launcher's obfuscated classes on a build HyperRear has no names for yet.
     implementation("org.luckypray:dexkit:2.3.1")
+    testImplementation("junit:junit:4.13.2")
 }

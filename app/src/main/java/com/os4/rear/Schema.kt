@@ -59,10 +59,20 @@ internal object Schema {
             },
             item("switch", RearSettings.REST_OLED, R.string.rest_oled, R.string.rest_oled_summary),
         )
+        val gradientItems = arrayListOf(
+            item("switch", RearSettings.GRADIENT_BACKGROUND, R.string.gradient_background, R.string.gradient_background_summary),
+            item("choice", RearSettings.GRADIENT_STYLE, R.string.gradient_style, R.string.gradient_style_summary) {
+                putStringArray("requires", arrayOf(RearSettings.ENABLED, RearSettings.GRADIENT_BACKGROUND))
+                putStringArrayList("choices", arrayListOf(c.getString(R.string.gradient_regions), c.getString(R.string.gradient_mesh)))
+            },
+        )
         return Bundle().apply {
             // HMC-E trusts this over its own device list once HyperRear is installed.
             putBoolean("supported", supported)
-            putParcelableArrayList("groups", arrayListOf(Bundle().apply { putParcelableArrayList("items", items) }))
+            putParcelableArrayList("groups", arrayListOf(
+                Bundle().apply { putParcelableArrayList("items", items) },
+                Bundle().apply { putParcelableArrayList("items", gradientItems) },
+            ))
         }
     }
 }

@@ -21,6 +21,8 @@ object RearSettings {
     const val REST_DEFAULT = 60
     /** At rest the backdrop goes pure black instead of dimmed, so the OLED pixels are off. */
     const val REST_OLED = "restOled"
+    const val GRADIENT_BACKGROUND = "gradientBackground"
+    const val GRADIENT_STYLE = "gradientStyle"
     /** The lyrics' size on the card, in % of its default. */
     const val LYRICS_SIZE = "lyricsSize"
     const val LYRICS_SIZE_DEFAULT = 100
@@ -39,6 +41,8 @@ object RearSettings {
     fun progressRing(p: SharedPreferences?) = p?.getBoolean(PROGRESS_RING, true) ?: true
     fun restSeconds(p: SharedPreferences?) = p?.getInt(REST_SECONDS, REST_DEFAULT) ?: REST_DEFAULT
     fun restOled(p: SharedPreferences?) = p?.getBoolean(REST_OLED, false) ?: false
+    fun gradientBackground(p: SharedPreferences?) = p?.getBoolean(GRADIENT_BACKGROUND, false) ?: false
+    fun gradientStyle(p: SharedPreferences?) = (p?.getInt(GRADIENT_STYLE, 0) ?: 0).coerceIn(0, 1)
     fun lyricsSize(p: SharedPreferences?) = p?.getInt(LYRICS_SIZE, LYRICS_SIZE_DEFAULT) ?: LYRICS_SIZE_DEFAULT
 }
 

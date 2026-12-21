@@ -36,6 +36,9 @@ class RearCardView(
     private val restOled: () -> Boolean = { false },
     /** Read each frame: the lyrics' size in % of its default. */
     private val lyricsSize: () -> Int = { RearSettings.LYRICS_SIZE_DEFAULT },
+    /** Applies to the whole card, including lyrics and the area around both cameras. */
+    private val gradientBackground: () -> Boolean = { false },
+    private val gradientStyle: () -> Int = { 0 },
 ) : android.widget.FrameLayout(context) {
     private val dens = resources.displayMetrics.density
     private val player = RearPlayer(context, dens) { invalidate() }
@@ -43,6 +46,7 @@ class RearCardView(
     private val volume = VolumeRing(this)
     private val progress = LensRing(dens)
     private val notification = NotificationPill(this)
+    private var gradient: GradientBackdrop? = null
 
     init {
         setWillNotDraw(false)
@@ -107,6 +111,7 @@ class RearCardView(
         removeCallbacks(tick)
         removeCallbacks(beat)
         beatPending = false
+        gradient?.pause()
         if (resting) rest(false)
         super.onDetachedFromWindow()
     }
@@ -316,6 +321,10 @@ class RearCardView(
             c.drawRenderNode(node)
             c.drawColor(Color.argb(DIM_ALPHA, 0, 0, 0))
         }
+        val gradientOn = gradientBackground()
+        if (gradientOn && gradient == null) gradient = GradientBackdrop()
+        val movingGradient = gradient?.draw(c, w, h, RearMedia.art,
+            gradientOn && !(resting && restOled()), now, !resting, gradientStyle()) == true
         if (dimT > 0f) c.drawColor(Color.argb((255 * (if (restOled()) 1f else REST_DIM) * dimT).toInt(), 0, 0, 0))
         if (dimT > 0f && (dimT < 1f || lift > 0f)) invalidate()
         val left = cameraLeft()
@@ -331,7 +340,9 @@ class RearCardView(
         progress.draw(c, w, h, true, player.ringShown, player.progressNow())
         // The bar and its times move on their own while playing.
         removeCallbacks(tick)
-        if (RearMedia.running) postDelayed(tick, TICK_MS)
+        if (!resting && gradient?.transitioning == true) postInvalidateOnAnimation()
+        else if (RearMedia.running || movingGradient && !resting)
+            postDelayed(tick, if (movingGradient && !resting) 33L else TICK_MS)
     }
 
     // ------------------------------------------------------------------ touch

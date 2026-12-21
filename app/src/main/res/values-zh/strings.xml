@@ -1,5 +1,11 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources>
+    <string name="gradient_background">渐变背景</string>
+    <string name="gradient_background_summary">将 HMC-E 随专辑封面缓缓流动的色彩应用到整个背屏播放器和歌词背景</string>
+    <string name="gradient_style">色彩样式</string>
+    <string name="gradient_style_summary">与 HMC-E 相同的渐变样式</string>
+    <string name="gradient_regions">渐变</string>
+    <string name="gradient_mesh">网格渐变</string>
     <string name="player">背屏播放器</string>
     <string name="player_summary">全新设计的播放器取代背屏音乐卡片，歌词与频谱由 HMC-E 提供。切换时背屏会闪一下</string>
     <string name="unsupported">本扩展仅支持小米 17 Pro、17 Pro Max、小米 18 Pro 与 18 Pro Max</string>

@@ -1,6 +1,12 @@
 <?xml version="1.0" encoding="utf-8"?>
 <!-- Shown on HMC-E's Extensions page, which builds HyperRear's settings from Bridge's schema. -->
 <resources>
+    <string name="gradient_background">Gradient background</string>
+    <string name="gradient_background_summary">HMC-E\'s moving artwork colours across the entire rear player and lyrics background</string>
+    <string name="gradient_style">Colour style</string>
+    <string name="gradient_style_summary">The same gradient styles as HMC-E</string>
+    <string name="gradient_regions">Gradient</string>
+    <string name="gradient_mesh">Mesh gradient</string>
     <string name="player">Rear screen player</string>
     <string name="player_summary">A redesigned player takes the place of the rear screen\'s music card, with lyrics and a visualizer powered by HMC-E. The rear screen blinks when this changes</string>
     <string name="unsupported">Only supports the Xiaomi 17 Pro, 17 Pro Max, 18 Pro and 18 Pro Max</string>
