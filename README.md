@@ -15,7 +15,7 @@
 </div>
 
 > [!IMPORTANT]
-> HyperRear is an extension of **[HyperMusicCover-Enhanced](https://github.com/Lewewe/HyperMusicCover-Enhanced)**. It's now in beta. The latest build, [0.5.0-beta](https://github.com/Lewewe/HyperRear/releases/tag/v0.5.0-beta), is on the Releases page.
+> HyperRear is an extension of **[HyperMusicCover-Enhanced](https://github.com/Lewewe/HyperMusicCover-Enhanced)**. It's now in beta. The latest build, [0.6.0-beta](https://github.com/Lewewe/HyperRear/releases/tag/v0.6.0-beta), is on the Releases page.
 
 Swipe down on the rear screen while music plays and you normally get Xiaomi's music card, which only shows up for apps on the system's list. HyperRear replaces it with a major redesign of the rear-screen music player: it works with any app that plays music, the cover moves the way it does in HyperMusicCover-Enhanced, and the lyrics and visualizer are powered by HMC-E.
 
@@ -27,6 +27,8 @@ Swipe down on the rear screen while music plays and you normally get Xiaomi's mu
 | 🖼️ **Artwork** | The cover shrinks when you pause and turns over when the track changes, as in HyperMusicCover-Enhanced |
 | 🎚️ **HyperOS controls** | The system's own animated buttons and glowing seek bar. Drag the bar to seek |
 | 🎤 **Lyrics and visualizer** | Both come from HyperMusicCover-Enhanced. Tap the lyrics button to swap the cover for the lyrics, at the size you pick |
+| 🎶 **Xiaomi immersive lyrics** | Hide the cover and playback controls to give lyrics more room. The text reflects the background beneath each line. Camera rings and right-side controls stay visible |
+| 🎨 **Gradient background** | Choose Gradient or Mesh for an animated background based on the album artwork |
 | ⭕ **Camera rings** | A ring round the top camera shows the volume when you change it. With the lyrics open, the seek bar moves to a ring round the lower camera |
 | 🔔 **Notification pill** | Like iOS Dynamic Island, a new notification grows out of the card's top right corner instead of covering the whole rear screen |
 | 🔋 **Rest** | Like HyperImmersive, after a minute without a touch the rear screen drops its refresh rate, dims the backdrop and holds the lyrics still — or goes pure black for OLED. A touch brings it back smoothly. The delay is yours to change |
