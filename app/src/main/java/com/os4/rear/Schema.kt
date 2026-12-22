@@ -10,7 +10,7 @@ import java.util.Locale
 
 /**
  * HyperRear's settings page as data, for HMC-E's Extensions page to draw (Bridge's `schema`).
- * `groups`: a list of {`title`?, `items`}. An item: `type` ("switch" or "time"), `key` (its value
+ * `groups`: a list of {`title`?, `tab`? (groups with the same label share a tab in HMC-E), `items`}. An item: `type` ("switch" or "time"), `key` (its value
  * is in `query`'s state), `title`, `summary`, and optionally `requires` (a switch key that must
  * be on), `locked` (always grey), `restartHost` (HMC-E restarts the rear launcher after a change),
  * for "time" `min`, `max` (seconds; 0 is always allowed, meaning never) and `warning` (shown at 0).
@@ -38,42 +38,44 @@ internal object Schema {
                 if (key != RearSettings.ENABLED) putString("requires", RearSettings.ENABLED)
                 extra()
             }
-        val items = arrayListOf(
-            item("switch", RearSettings.ENABLED, R.string.player,
+        fun group(tab: Int?, vararg items: Bundle) = Bundle().apply {
+            tab?.let { putString("tab", c.getString(it)) }
+            putParcelableArrayList("items", arrayListOf(*items))
+        }
+        val groups = arrayListOf(
+            group(null, item("switch", RearSettings.ENABLED, R.string.player,
                 if (supported) R.string.player_summary else R.string.unsupported) {
                 // The card is built once; a new one shows the change now.
                 putBoolean("restartHost", true)
-            },
-            item("switch", RearSettings.VOLUME_RING, R.string.volume, R.string.volume_summary),
-            item("switch", RearSettings.PROGRESS_RING, R.string.progress_ring, R.string.progress_ring_summary),
-            item("switch", RearSettings.XIAOMI_LYRICS, R.string.xiaomi_lyrics, R.string.xiaomi_lyrics_summary),
-            item("slider", RearSettings.LYRICS_SIZE, R.string.lyrics_size, R.string.lyrics_size_summary) {
-                putInt("min", 50)
-                putInt("max", 200)
-                putInt("detent", RearSettings.LYRICS_SIZE_DEFAULT)
-                putString("unit", "%")
-            },
-            item("time", RearSettings.REST_SECONDS, R.string.rest, R.string.rest_summary) {
-                putInt("min", 10)
-                putInt("max", 3600)
-                putString("warning", c.getString(R.string.rest_never_warning))
-            },
-            item("switch", RearSettings.REST_OLED, R.string.rest_oled, R.string.rest_oled_summary),
-        )
-        val gradientItems = arrayListOf(
-            item("switch", RearSettings.GRADIENT_BACKGROUND, R.string.gradient_background, R.string.gradient_background_summary),
-            item("choice", RearSettings.GRADIENT_STYLE, R.string.gradient_style, R.string.gradient_style_summary) {
-                putStringArray("requires", arrayOf(RearSettings.ENABLED, RearSettings.GRADIENT_BACKGROUND))
-                putStringArrayList("choices", arrayListOf(c.getString(R.string.gradient_regions), c.getString(R.string.gradient_mesh)))
-            },
+            }),
+            group(R.string.tab_lyrics, item("switch", RearSettings.XIAOMI_LYRICS, R.string.xiaomi_lyrics, R.string.xiaomi_lyrics_summary)),
+            group(R.string.tab_lyrics,
+                item("slider", RearSettings.LYRICS_SIZE, R.string.lyrics_size, R.string.lyrics_size_summary) {
+                    putInt("min", 50)
+                    putInt("max", 200)
+                    putInt("detent", RearSettings.LYRICS_SIZE_DEFAULT)
+                    putString("unit", "%")
+                },
+                item("switch", RearSettings.PROGRESS_RING, R.string.progress_ring, R.string.progress_ring_summary)),
+            group(R.string.tab_look,
+                item("switch", RearSettings.GRADIENT_BACKGROUND, R.string.gradient_background, R.string.gradient_background_summary),
+                item("choice", RearSettings.GRADIENT_STYLE, R.string.gradient_style, R.string.gradient_style_summary) {
+                    putStringArray("requires", arrayOf(RearSettings.ENABLED, RearSettings.GRADIENT_BACKGROUND))
+                    putStringArrayList("choices", arrayListOf(c.getString(R.string.gradient_regions), c.getString(R.string.gradient_mesh)))
+                }),
+            group(R.string.tab_look, item("switch", RearSettings.VOLUME_RING, R.string.volume, R.string.volume_summary)),
+            group(R.string.tab_rest,
+                item("time", RearSettings.REST_SECONDS, R.string.rest, R.string.rest_summary) {
+                    putInt("min", 10)
+                    putInt("max", 3600)
+                    putString("warning", c.getString(R.string.rest_never_warning))
+                },
+                item("switch", RearSettings.REST_OLED, R.string.rest_oled, R.string.rest_oled_summary)),
         )
         return Bundle().apply {
             // HMC-E trusts this over its own device list once HyperRear is installed.
             putBoolean("supported", supported)
-            putParcelableArrayList("groups", arrayListOf(
-                Bundle().apply { putParcelableArrayList("items", items) },
-                Bundle().apply { putParcelableArrayList("items", gradientItems) },
-            ))
+            putParcelableArrayList("groups", groups)
         }
     }
 }

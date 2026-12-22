@@ -23,4 +23,7 @@
     <string name="rest">Rest after</string>
     <string name="rest_summary">With no touch for this long, the rear screen drops to a lower refresh rate to save battery (10 sec to 60 min, 0 is never)</string>
     <string name="rest_never_warning">Set to never: the rear screen stays at its full refresh rate and uses more battery.</string>
+    <string name="tab_lyrics">Lyrics</string>
+    <string name="tab_look">Appearance</string>
+    <string name="tab_rest">Rest</string>
 </resources>

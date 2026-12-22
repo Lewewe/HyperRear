@@ -22,4 +22,7 @@
     <string name="rest">进入休息前等待</string>
     <string name="rest_summary">无操作达到此时长后，背屏会降低刷新率以省电（10 秒至 60 分钟，0 表示从不）</string>
     <string name="rest_never_warning">已设为从不：背屏会一直保持最高刷新率，更耗电。</string>
+    <string name="tab_lyrics">歌词</string>
+    <string name="tab_look">外观</string>
+    <string name="tab_rest">休息</string>
 </resources>
