@@ -24,6 +24,19 @@ object HmcLyrics {
                val roma: String?, val translation: String?) {
         val timed get() = sylStart != null && sylEnd != null && charEnd != null &&
             sylStart.isNotEmpty() && sylStart.size == sylEnd.size && sylStart.size == charEnd.size
+
+        /** How far through a [timed] line the singing is at [pos], in characters (fractional). */
+        fun fillAt(pos: Long): Float {
+            val st = sylStart!!; val en = sylEnd!!; val ce = charEnd!!
+            var chars = 0f
+            for (s in st.indices) {
+                val from = if (s == 0) 0 else ce[s - 1]
+                if (pos < st[s]) break
+                val f = if (en[s] <= st[s]) 1f else ((pos - st[s]).toFloat() / (en[s] - st[s])).coerceIn(0f, 1f)
+                chars = from + (ce[s] - from) * f
+            }
+            return chars
+        }
     }
 
     /**

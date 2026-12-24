@@ -123,6 +123,8 @@ internal class XiaomiLyricsView(context: Context) : View(context) {
         val layer = c.saveLayer(0f, 0f, width.toFloat(), height.toFloat(), null)
         text.color = Color.WHITE
         var moving = false
+        var filling = false
+        val pos = RearMedia.positionNow()
         // A second previous row and two following rows are the template's five display slots.
         for (i in max(0, centre - 2)..min(lines.lastIndex, centre + 2)) {
             val offset = if (idle) 0f else offsetAt(i, now)
@@ -136,7 +138,13 @@ internal class XiaomiLyricsView(context: Context) : View(context) {
             text.alpha = (102 + 153 * e).toInt()
             // Keep the template's direct glyph mask blur, including its integer blur radii.
             text.maskFilter = blurFilters[blur.toInt().coerceIn(0, 8)]
-            c.save(); c.translate(left, y); layout.draw(c); c.restore()
+            c.save(); c.translate(left, y)
+            // Word-timed: the focused line fills in as it is sung; at rest it stays lit whole.
+            if (target > 0f && !idle && lines[i].timed) {
+                drawFilled(c, layout, lines[i].fillAt(pos), 102 + (153 * e).toInt(), size)
+                if (RearMedia.running && pos < lines[i].sylEnd!!.last()) filling = true
+            } else layout.draw(c)
+            c.restore()
             if (abs(offset) > .1f || abs(e - target) > .002f) moving = true
         }
         mask.shader = edgeMask ?: LinearGradient(0f, 0f, 0f, height.toFloat(),
@@ -144,8 +152,36 @@ internal class XiaomiLyricsView(context: Context) : View(context) {
             floatArrayOf(0f, .2075f, .7131f, .9586f, 1f), Shader.TileMode.CLAMP).also { edgeMask = it }
         c.drawRect(0f, 0f, width.toFloat(), height.toFloat(), mask)
         c.restoreToCount(layer)
-        if (moving && !idle) postInvalidateOnAnimation()
+        if ((moving || filling) && !idle) postInvalidateOnAnimation()
         else postInvalidateDelayed(if (idle) 1000L else 200L)
+    }
+
+    /** [layout] lit up to [chars] through a soft edge, row by row, dim after it. */
+    private fun drawFilled(c: Canvas, layout: StaticLayout, chars: Float, bright: Int, size: Float) {
+        val lit = Color.argb(bright, 255, 255, 255)
+        val dim = Color.argb(102, 255, 255, 255)
+        val feather = .45f * size
+        val ci = chars.toInt().coerceIn(0, layout.text.length)
+        val row = layout.getLineForOffset(ci)
+        val alpha = text.alpha
+        for (r in 0 until layout.lineCount) {
+            text.color = if (r < row) lit else dim
+            if (r == row) {
+                val x0 = layout.getPrimaryHorizontal(ci)
+                // A row's last character fills toward the row's end: the next offset is on the row below.
+                val x1 = if (ci + 1 < layout.getLineEnd(r)) layout.getPrimaryHorizontal(ci + 1) else layout.getLineRight(r)
+                val x = x0 + (x1 - x0) * (chars - ci)
+                text.color = Color.WHITE
+                text.shader = LinearGradient(x - feather, 0f, x + feather, 0f, lit, dim, Shader.TileMode.CLAMP)
+            }
+            c.save()
+            c.clipRect(-size, layout.getLineTop(r).toFloat(), layout.width + size, layout.getLineBottom(r).toFloat())
+            layout.draw(c)
+            c.restore()
+            text.shader = null
+        }
+        text.color = Color.WHITE
+        text.alpha = alpha
     }
 
     private var edgeMask: Shader? = null

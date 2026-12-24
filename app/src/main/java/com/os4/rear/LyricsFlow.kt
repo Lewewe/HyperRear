@@ -160,7 +160,7 @@ class LyricsFlow(private val dens: Float) {
                 node.setPosition(0, 0, (right - left + 2 * pad).toInt(), (lh + 2 * pad).toInt())
                 node.beginRecording().also { it.translate(pad, pad) }
             } else c.also { it.save(); it.translate(left, ly) }
-            val fill = if (!idle && lines[i].timed && (e == 1f || emph[i] > 0.01f)) fillAt(lines[i], pos) else Float.NaN
+            val fill = if (!idle && lines[i].timed && (e == 1f || emph[i] > 0.01f)) lines[i].fillAt(pos) else Float.NaN
             val breathe = breathing(look.aliveFx, i == focus, lines[i], pos, if (fill.isNaN()) 0f else fill)
             if (breathe != 1f) moving = true
             val px = if (look.align == 1) l.width / 2f
@@ -297,19 +297,6 @@ class LyricsFlow(private val dens: Float) {
             delay += step
             if (i >= next) step *= RIPPLE_DECAY
         }
-    }
-
-    /** How far through [line] the singing is, in characters (fractional), or NaN before it. */
-    private fun fillAt(line: HmcLyrics.Line, pos: Long): Float {
-        val st = line.sylStart!!; val en = line.sylEnd!!; val ce = line.charEnd!!
-        var chars = 0f
-        for (s in st.indices) {
-            val from = if (s == 0) 0 else ce[s - 1]
-            if (pos < st[s]) break
-            val f = if (en[s] <= st[s]) 1f else ((pos - st[s]).toFloat() / (en[s] - st[s])).coerceIn(0f, 1f)
-            chars = from + (ce[s] - from) * f
-        }
-        return chars
     }
 
     /**
