@@ -328,48 +328,10 @@ class LyricsFlow(private val dens: Float) {
                 val x = x0 + (x1 - x0) * frac
                 paint.shader = LinearGradient(x - feather, 0f, x + feather, 0f, lit, dim, Shader.TileMode.CLAMP)
             }
-            drawSyllables(c, l, line, r, pos, e, a)
+            drawSyllables(c, paint, dens, l, line, r, pos, e, a)
         }
         paint.shader = null
         paint.color = Color.WHITE
-    }
-
-    /** One row's syllables, as LyricView.drawOriginalSyllables draws them. */
-    private fun drawSyllables(c: Canvas, l: StaticLayout, line: HmcLyrics.Line, r: Int, pos: Long, e: Float, a: Float) {
-        val st = line.sylStart!!; val en = line.sylEnd!!; val ce = line.charEnd!!
-        val rs = l.getLineStart(r); val re = l.getLineEnd(r)
-        val baseline = l.getLineBaseline(r).toFloat()
-        val text = l.text
-        var drawn = rs
-        for (k in st.indices) {
-            val cs = maxOf(if (k == 0) 0 else ce[k - 1], rs).coerceAtMost(text.length)
-            val cEnd = minOf(ce[k], re, text.length)
-            if (cEnd <= cs) continue
-            val s = st[k]; val end = en[k]; val dur = end - s
-            val rise = if (pos <= s) 0f else ((pos - s).toFloat() / maxOf(dur, LIFT_MIN_MS)).coerceIn(0f, 1f)
-            val lift = LIFT_DP * dens * e * (1f - (1f - rise) * (1f - rise))
-            var glow = 0f
-            if (dur >= GLOW_MIN_MS && pos > s) {
-                glow = if (pos < end) ((pos - s) / (dur * 0.3f)).coerceIn(0f, 1f)
-                    else 1f - ((pos - end).toFloat() / GLOW_TAIL_MS).coerceIn(0f, 1f)
-                glow *= e
-            }
-            val x0 = l.getPrimaryHorizontal(cs)
-            if (glow > 0.01f) {
-                val x1 = if (cEnd < re) l.getPrimaryHorizontal(cEnd) else l.getLineRight(r)
-                c.save()
-                val swell = 1f + GLOW_SWELL * glow
-                c.scale(swell, swell, (x0 + x1) / 2f, baseline)
-                paint.setShadowLayer(GLOW_DP * dens * glow, 0f, 0f,
-                    Color.argb((255 * GLOW_ALPHA * glow * a).toInt(), 255, 255, 255))
-                c.drawTextRun(text, cs, cEnd, rs, re, x0, baseline - lift, false, paint)
-                paint.clearShadowLayer()
-                c.restore()
-            } else c.drawTextRun(text, cs, cEnd, rs, re, x0, baseline - lift, false, paint)
-            drawn = cEnd
-        }
-        // Text past the last timed syllable, if the timing stops short of the row's end.
-        if (drawn < re) c.drawTextRun(text, drawn, re, rs, re, l.getPrimaryHorizontal(drawn), baseline, false, paint)
     }
 
     /**
@@ -397,6 +359,44 @@ class LyricsFlow(private val dens: Float) {
     }
 
     companion object {
+        /** One row's syllables, as LyricView.drawOriginalSyllables draws them. */
+        fun drawSyllables(c: Canvas, paint: TextPaint, dens: Float, l: StaticLayout, line: HmcLyrics.Line, r: Int, pos: Long, e: Float, a: Float) {
+            val st = line.sylStart!!; val en = line.sylEnd!!; val ce = line.charEnd!!
+            val rs = l.getLineStart(r); val re = l.getLineEnd(r)
+            val baseline = l.getLineBaseline(r).toFloat()
+            val text = l.text
+            var drawn = rs
+            for (k in st.indices) {
+                val cs = maxOf(if (k == 0) 0 else ce[k - 1], rs).coerceAtMost(text.length)
+                val cEnd = minOf(ce[k], re, text.length)
+                if (cEnd <= cs) continue
+                val s = st[k]; val end = en[k]; val dur = end - s
+                val rise = if (pos <= s) 0f else ((pos - s).toFloat() / maxOf(dur, LIFT_MIN_MS)).coerceIn(0f, 1f)
+                val lift = LIFT_DP * dens * e * (1f - (1f - rise) * (1f - rise))
+                var glow = 0f
+                if (dur >= GLOW_MIN_MS && pos > s) {
+                    glow = if (pos < end) ((pos - s) / (dur * 0.3f)).coerceIn(0f, 1f)
+                        else 1f - ((pos - end).toFloat() / GLOW_TAIL_MS).coerceIn(0f, 1f)
+                    glow *= e
+                }
+                val x0 = l.getPrimaryHorizontal(cs)
+                if (glow > 0.01f) {
+                    val x1 = if (cEnd < re) l.getPrimaryHorizontal(cEnd) else l.getLineRight(r)
+                    c.save()
+                    val swell = 1f + GLOW_SWELL * glow
+                    c.scale(swell, swell, (x0 + x1) / 2f, baseline)
+                    paint.setShadowLayer(GLOW_DP * dens * glow, 0f, 0f,
+                        Color.argb((255 * GLOW_ALPHA * glow * a).toInt(), 255, 255, 255))
+                    c.drawTextRun(text, cs, cEnd, rs, re, x0, baseline - lift, false, paint)
+                    paint.clearShadowLayer()
+                    c.restore()
+                } else c.drawTextRun(text, cs, cEnd, rs, re, x0, baseline - lift, false, paint)
+                drawn = cEnd
+            }
+            // Text past the last timed syllable, if the timing stops short of the row's end.
+            if (drawn < re) c.drawTextRun(text, drawn, re, rs, re, l.getPrimaryHorizontal(drawn), baseline, false, paint)
+        }
+
         // LyricView's values.
         private const val TEXT_SP = 25f
         private const val TRANS_SP = 15f

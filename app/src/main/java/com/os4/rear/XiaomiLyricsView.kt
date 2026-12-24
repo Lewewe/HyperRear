@@ -139,10 +139,10 @@ internal class XiaomiLyricsView(context: Context) : View(context) {
             // Keep the template's direct glyph mask blur, including its integer blur radii.
             text.maskFilter = blurFilters[blur.toInt().coerceIn(0, 8)]
             c.save(); c.translate(left, y)
-            // Word-timed: the focused line fills in as it is sung; at rest it stays lit whole.
-            if (target > 0f && !idle && lines[i].timed) {
-                drawFilled(c, layout, lines[i].fillAt(pos), 102 + (153 * e).toInt(), size)
-                if (RearMedia.running && pos < lines[i].sylEnd!!.last()) filling = true
+            // Word-timed: sung as on HMC-E's lock screen, and settling as the line lets go; whole at rest.
+            if ((target > 0f || e > .01f) && !idle && lines[i].timed) {
+                drawSung(c, layout, lines[i], pos, e, size)
+                if (RearMedia.running && target > 0f && pos < lines[i].sylEnd!!.last() + GLOW_TAIL_MS) filling = true
             } else layout.draw(c)
             c.restore()
             if (abs(offset) > .1f || abs(e - target) > .002f) moving = true
@@ -156,11 +156,12 @@ internal class XiaomiLyricsView(context: Context) : View(context) {
         else postInvalidateDelayed(if (idle) 1000L else 200L)
     }
 
-    /** [layout] lit up to [chars] through a soft edge, row by row, dim after it. */
-    private fun drawFilled(c: Canvas, layout: StaticLayout, chars: Float, bright: Int, size: Float) {
-        val lit = Color.argb(bright, 255, 255, 255)
+    /** [line] lit up to where it is sung through a soft edge, its syllables rising and held notes glowing. */
+    private fun drawSung(c: Canvas, layout: StaticLayout, line: HmcLyrics.Line, pos: Long, e: Float, size: Float) {
+        val lit = Color.argb(102 + (153 * e).toInt(), 255, 255, 255)
         val dim = Color.argb(102, 255, 255, 255)
         val feather = .45f * size
+        val chars = line.fillAt(pos)
         val ci = chars.toInt().coerceIn(0, layout.text.length)
         val row = layout.getLineForOffset(ci)
         val alpha = text.alpha
@@ -174,10 +175,7 @@ internal class XiaomiLyricsView(context: Context) : View(context) {
                 text.color = Color.WHITE
                 text.shader = LinearGradient(x - feather, 0f, x + feather, 0f, lit, dim, Shader.TileMode.CLAMP)
             }
-            c.save()
-            c.clipRect(-size, layout.getLineTop(r).toFloat(), layout.width + size, layout.getLineBottom(r).toFloat())
-            layout.draw(c)
-            c.restore()
+            LyricsFlow.drawSyllables(c, text, resources.displayMetrics.density, layout, line, r, pos, e, 1f)
             text.shader = null
         }
         text.color = Color.WHITE
@@ -195,6 +193,9 @@ internal class XiaomiLyricsView(context: Context) : View(context) {
 
 
 }
+
+/** How long a held note's glow takes to fade, as HMC-E has it. */
+private const val GLOW_TAIL_MS = 380
 
 /** The template's Folme response/damping, independent of Android drawing. */
 internal object XiaomiLyricsStyle {
