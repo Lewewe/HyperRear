@@ -152,6 +152,7 @@ class RearCardView(
 
     private fun rest(on: Boolean) {
         resting = on
+        player.still = on
         val rate = if (on) restRate else View.REQUESTED_FRAME_RATE_CATEGORY_DEFAULT
         requestedFrameRate = rate
         notification.back.requestedFrameRate = rate
@@ -211,8 +212,8 @@ class RearCardView(
         currentKey = key
         outgoing = current
         current = next
-        if (outgoing == null) { mix = 1f; return }
         fade?.cancel()
+        if (outgoing == null || resting) { outgoing = null; mix = 1f; return }
         mix = 0f
         // HMC-E's track fade (WallpaperProbe sTrackFadeMs, cubic ease-out): turns with the cover.
         fade = ValueAnimator.ofFloat(0f, 1f).apply {

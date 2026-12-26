@@ -271,7 +271,16 @@ class RearPlayer(private val context: android.content.Context, private val dens:
         return flipMatrix
     }
 
+    /** The card is resting: it redraws once a second, so a new song is put up as it is. */
+    var still = false
+
     private fun changeTo(next: Cover?) {
+        if (still) {
+            swapAnim?.cancel(); swap = 1f; outgoing = null; current = next
+            changedAt = SystemClock.uptimeMillis()
+            invalidate()
+            return
+        }
         val prev = current
         if (prev != null && next != null) {
             val recent = SystemClock.uptimeMillis() - RearMedia.lastSkipAt < 3000
