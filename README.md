@@ -5,6 +5,7 @@
   <h1>HyperRear</h1>
   <p><strong>A redesigned rear-screen music player for the Xiaomi 17 Pro and 18 Pro series</strong></p>
   <p>
+    <a href="https://github.com/Lewewe/HyperRear/releases"><img alt="Download" src="https://img.shields.io/github/v/release/Lewewe/HyperRear?include_prereleases&amp;style=flat-square&amp;label=Download&amp;color=f38caf" /></a>
     <a href="https://t.me/HyperMusicCoverEnhanced"><img alt="Official Telegram group" src="https://img.shields.io/badge/Telegram-Official_group-26A5E4?style=flat-square&amp;logo=telegram" /></a>
     <a href="https://t.me/HyperMusicCoverEnhancedChannel"><img alt="Official Telegram channel" src="https://img.shields.io/badge/Telegram-Official_channel-26A5E4?style=flat-square&amp;logo=telegram" /></a>
     <a href="LICENSE"><img alt="License AGPL-3.0" src="https://img.shields.io/badge/License-AGPL--3.0-ffaaa3?style=flat-square" /></a>
@@ -59,7 +60,7 @@ To build it yourself instead:
 
 ## Status
 
-Beta, tested on the Xiaomi 17 Pro. The rear screen's app changes with system updates. HyperRear knows the builds it was tested on and looks up the names it needs on newer ones, so most updates keep working. If it can't find them, or the rear screen crashes five times in a row, HyperRear steps aside and you get the native card back. HyperRear's card in HMC-E then says why and offers a **Report** button that sends the logs to the developer (this button comes with the next HMC-E update).
+Beta, tested on the Xiaomi 17 Pro. The rear screen's app changes with system updates. HyperRear knows the builds it was tested on and looks up the names it needs on newer ones, so most updates keep working. If it can't find them, or the rear screen crashes five times in a row, HyperRear steps aside and you get the native card back. HyperRear's card in HMC-E then says why and offers a **Report** button that sends the logs to the developer.
 
 ## Credits
 
