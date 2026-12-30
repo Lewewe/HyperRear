@@ -10,6 +10,7 @@
     <!-- No screen of its own: an LSPosed module inside the rear screen's launcher, set up from HMC-E's Extensions page. -->
     <application android:name=".RearApp" android:label="HyperRear" android:icon="@drawable/ic_hyperrear"
         android:hasCode="true">
+        <meta-data android:name="hmce_stage" android:value="beta" />
         <provider
             android:name=".Bridge"
             android:authorities="com.yzc26623.HyperRear.bridge"
