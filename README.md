@@ -37,8 +37,6 @@ Swipe down on the rear screen while music plays and you get Xiaomi's music card,
 
 Still to come: a look for the rear always-on display.
 
-Screenshots and setup notes are in the [wiki](https://hmce.yzc26623.top/wiki/hyperrear/).
-
 ## Requirements
 
 - Xiaomi 17 Pro (tested), 17 Pro Max, 18 Pro or 18 Pro Max (untested), on HyperOS 4

@@ -37,8 +37,6 @@
 
 之后还会加入：背屏息屏显示的样式。
 
-截图和使用说明见 [Wiki](https://hmce.yzc26623.top/wiki/hyperrear/)。
-
 ## 要求
 
 - 小米 17 Pro（已测试）、17 Pro Max、18 Pro 或 18 Pro Max（未测试），HyperOS 4
